@@ -6,6 +6,8 @@
 
 > **注意**: 本リポジトリは Microsoft の公式翻訳ではありません。研修での利用を目的とした非公式の日本語訳です。内容に差異がある場合は原文（英語）を正としてください。原文は MIT ライセンスで公開されています（[LICENSE](LICENSE) を参照）。
 
+**ラボ手順の HTML 版（読みやすい表示）: [https://shuz339.github.io/Configure-secure-access-to-workloads-with-Azure-virtual-networking-services/](https://shuz339.github.io/Configure-secure-access-to-workloads-with-Azure-virtual-networking-services/)**
+
 ## 受講者の皆さまへ: ラボの進め方
 
 演習は **01 から順番に** 実施してください。後の演習は、前の演習で作成したリソースを使用します。
