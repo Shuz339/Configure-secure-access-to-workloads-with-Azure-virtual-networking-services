@@ -1,57 +1,53 @@
 ---
 demo:
-    title: 'Demonstration: Create and configure network security groups'
-    module: 'Guided Project - Configure secure access to workloads with Azure virtual networking services'
+    title: 'デモ: ネットワーク セキュリティ グループの作成と構成'
+    module: 'ガイド付きプロジェクト - Azure 仮想ネットワーク サービスを使用してワークロードへのセキュリティで保護されたアクセスを構成する'
 ---
-## Demonstration – Create and configure network security groups
+## デモ – ネットワーク セキュリティ グループの作成と構成
 
+このデモでは、セキュリティ グループについて確認します。
 
-In this demonstration, we will explore security groups. 
+**注:** ライブ デモを実施できない場合は、類似のラボをクリックしながら体験できる **[対話型ラボ シミュレーション](https://mslearn.cloudguides.com/en-us/guides/AZ-900%20Exam%20Guide%20-%20Azure%20Fundamentals%20Exercise%2013?azure-portal=true)** を利用できます。対話型シミュレーションと推奨デモには若干の違いがありますが、説明する主要な概念は同じです。
 
-**Note:** An **[interactive lab simulation for virtual networks](https://mslearn.cloudguides.com/en-us/guides/AZ-900%20Exam%20Guide%20-%20Azure%20Fundamentals%20Exercise%2013?azure-portal=true)** is available that allows you to click through a similar lab if you are unable to do a live demonstration. You may find slight differences between the interactive simulation and the suggested demo, but the core concepts and ideas being demonstrated are the same. 
+[PaaS リソースへのアクセスを制限する - チュートリアル - Azure portal](https://learn.microsoft.com/ja-jp/azure/virtual-network/tutorial-restrict-network-access-to-resources)
 
-[Restrict access to PaaS resources - tutorial - Azure portal](https://docs.microsoft.com/azure/virtual-network/tutorial-restrict-network-access-to-resources)
+### ネットワーク セキュリティ グループを作成する
 
-### Create a network security group
+1. Azure portal にアクセスします。
 
-1. Access the Azure Portal.
+1. **ネットワーク セキュリティ グループ (Network Security Groups)** を検索して選択します。
 
-1. Search for and select the **Network Security Groups**.
+1. [補足スライド] 設定を説明しながら NSG を作成します。
 
-1. [Supporting Slide] Create a NSG explaining the settings as you go. 
- 
-1. Wait for the new NSG to deploy.
+1. 新しい NSG がデプロイされるのを待ちます。
 
-**Explore inbound and outbound rules**
+**受信規則と送信規則を確認する**
 
-1. Select your new NSG.
+1. 作成した NSG を選択します。
 
-1. [Supporting Slide] Discuss how the NSG can be associated with subnets or network interfaces.
+1. [補足スライド] NSG はサブネットまたはネットワーク インターフェイスに関連付けられることを説明します。
 
-1. Discuss the purpose inbound and outbound rules.  
+1. 受信規則と送信規則の目的を説明します。
 
-1. Review the default inbound and outbound rules. 
+1. 既定の受信規則と送信規則を確認します。
 
-1. Create a new rule, explaining the settings as you go. Specifically discuss the service selection (like HTTPS) and the priority settings. 
- 
+1. 設定を説明しながら新しい規則を作成します。特に、サービスの選択（HTTPS など）と優先度の設定について説明します。
 
-### Create ASG
- 
-1. [Supporting Slide] Search for and select the **Application Security Groups**.
+### ASG を作成する
 
-1. Create an ASG explaining the settings as you go. 
- 
-1. Wait for the new ASG to deploy.
+1. [補足スライド] **アプリケーション セキュリティ グループ (Application Security Groups)** を検索して選択します。
 
-1. Discuss how the ASG can be associated with NSG rules.
+1. 設定を説明しながら ASG を作成します。
 
+1. 新しい ASG がデプロイされるのを待ちます。
 
-### Associate the NSGs 
-1.	Navigate to the NSG you created
-1.	Select Subnets from the Settings section.
-1.	In the Subnets page, select + Associate
-1.	Under Associate subnet, select your Virtual network.
+1. ASG を NSG の規則で使用する方法を説明します。
 
+### NSG を関連付ける
 
->**Note**: Students should now be able to complete LAB_02
+1. 作成した NSG に移動します。
+1. **設定 (Settings)** セクションで **サブネット (Subnets)** を選択します。
+1. サブネットのページで **+ 関連付け (+ Associate)** を選択します。
+1. **サブネットの関連付け (Associate subnet)** で仮想ネットワークを選択します。
 
+>**注**: これで受講者は LAB_02 を実施できます。

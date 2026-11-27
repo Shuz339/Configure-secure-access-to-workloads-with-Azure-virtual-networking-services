@@ -1,8 +1,8 @@
 ---
 lab:
-  title: 'Exercise 03: Create and configure Azure Firewall'
-  module: Guided Project - Configure secure access to workloads with Azure virtual networking services
-  description: Create and configure Azure Firewall. 
+  title: '演習 03: Azure Firewall の作成と構成'
+  module: ガイド付きプロジェクト - Azure 仮想ネットワーク サービスを使用してワークロードへのセキュリティで保護されたアクセスを構成する
+  description: Azure Firewall を作成して構成します。
   duration: 25 minutes
   level: 300
   islab: true
@@ -11,145 +11,154 @@ lab:
     - Azure Firewall
 ---
 
-# Exercise 03: Create and configure Azure Firewall
+# 演習 03: Azure Firewall の作成と構成
 
-## Scenario
+> **表記について**: 画面上のボタンやメニュー名は、日本語表示の Azure portal の表記を先に、英語表示の表記を括弧内に記載しています。ポータルの更新により表記が多少異なる場合があります。
 
-Your organization requires centralized network security for the application virtual network. As the application usage increases, more granular application-level filtering and advanced threat protection will be needed. Also, it is expected the application will need continuous updates from Azure DevOps pipelines. You identify these requirements.
-+ Azure Firewall is required for additional security in the app-vnet. 
-+ A **firewall policy** should be configured to help manage access to the application. 
-+ A firewall policy **application rule** is required. This rule will allow the application access to Azure DevOps so the application code can be updated. 
-+ A firewall policy **network rule** is required. This rule will allow DNS resolution. 
+## シナリオ
 
-## Skilling tasks
+あなたの組織では、アプリケーションの仮想ネットワークに対して一元化されたネットワーク セキュリティが必要です。アプリケーションの利用が増えるにつれ、よりきめ細かなアプリケーション レベルのフィルター処理と高度な脅威保護が必要になります。また、アプリケーションは Azure DevOps パイプラインから継続的に更新される見込みです。要件は次のとおりです。
 
-+ Create an Azure Firewall.
-+ Create and configure a firewall policy
-+ Create an application rule collection.
-+ Create a network rule collection.
++ app-vnet のセキュリティを強化するために Azure Firewall が必要です。
++ アプリケーションへのアクセス管理に役立つ **ファイアウォール ポリシー** を構成します。
++ ファイアウォール ポリシーの **アプリケーション規則** が必要です。この規則により、アプリケーションが Azure DevOps にアクセスしてアプリケーション コードを更新できるようにします。
++ ファイアウォール ポリシーの **ネットワーク規則** が必要です。この規則により、DNS による名前解決を許可します。
 
-## Architecture diagram
+## 習得するスキル
 
-![Diagram that shows one virtual network with a firewall and route table.](../Media/task-3.png)
++ Azure Firewall を作成する
++ ファイアウォール ポリシーを作成して構成する
++ アプリケーション規則コレクションを作成する
++ ネットワーク規則コレクションを作成する
 
-## Estimated timing: 25 minutes
-  
-## Exercise instructions
+## アーキテクチャ図
 
-## Create  Azure Firewall subnet in our existing virtual network
+![ファイアウォールとルート テーブルを持つ仮想ネットワークを示す図。](../Media/task-3.png)
 
-1. In the search box at the top of the portal, enter **Virtual networks**. Select **Virtual networks** in the search results.
+## 所要時間の目安: 25 分
 
-1. Select **app-vnet**.
+## 演習の手順
 
-1. Select **Subnets**.
+## 既存の仮想ネットワークに Azure Firewall 用サブネットを作成する
 
-1. Select **+ Subnet**.
+1. ポータル上部の検索ボックスに **Virtual networks**（仮想ネットワーク）と入力し、検索結果から **仮想ネットワーク (Virtual networks)** を選択します。
 
-1. Enter the following information and select **Save**.
+1. **app-vnet** を選択します。
 
-    | Property      | Value                   |
+1. **サブネット (Subnets)** を選択します。
+
+1. **+ サブネット (+ Subnet)** を選択します。
+
+1. 次の情報を入力し、**保存 (Save)**（または **追加 (Add)**）を選択します。
+
+    | プロパティ | 値 |
     | :------------ | :---------------------- |
-    | Name          | **AzureFirewallSubnet** |
-    | Address range | **10.1.63.0/26**        |
+    | 名前 (Name) | **AzureFirewallSubnet** |
+    | アドレス範囲 (Address range) | **10.1.63.0/26** |
 
-**Note**: Leave all other settings as default.
+    > **ヒント**: **サブネットの目的 (Subnet purpose)** で **Azure Firewall** を選択すると、名前が自動的に **AzureFirewallSubnet** に設定されます。
 
-## Create an Azure Firewall
+**注**: その他の設定はすべて既定値のままにします。
 
-1. In the search box at the top of the portal, enter **Firewall**. Select **Firewall** in the search results.
+## Azure Firewall を作成する
 
-1. Select **+ Create**.
+1. ポータル上部の検索ボックスに **Firewall**（ファイアウォール）と入力し、検索結果から **ファイアウォール (Firewalls)** を選択します。
 
-1. Create a firewall by using the values in the following table. For any property that is not specified, use the default value.
-    >**Note**: Azure Firewall can take a few minutes to deploy.
+1. **+ 作成 (+ Create)** を選択します。
 
-    | Property                 | Value                                             |
+1. 次の表の値を使用してファイアウォールを作成します。指定されていないプロパティはすべて既定値を使用します。
+
+    | プロパティ | 値 |
     | :----------------------- | :------------------------------------------------ |
-    | Resource group           | **RG1**                                           |
-    | Name                     | **app-vnet-firewall**                             |
-    | Firewall SKU             | **Standard**                                      |
-    | Firewall management      | **Use a Firewall Policy to manage this firewall** |
-    | Firewall policy          | select **Add new**                                |
-    | Policy name              | **fw-policy**                                     |
-    | Region                   | **East US**                                       |
-    | Policy Tier              | **Standard**                                      |
-    | Choose a virtual network | **Use existing**                                  |
-    | Virtual network          | **app-vnet** (RG1)                                |
-    | Public IP address        | Add new: **fwpip**                                |
-    | Enable Firewall Management NIC | **uncheck the box**                         |
+    | リソース グループ (Resource group) | **RG1** |
+    | 名前 (Name) | **app-vnet-firewall** |
+    | リージョン (Region) | **East US** |
+    | ファイアウォール SKU (Firewall SKU) | **Standard** |
+    | ファイアウォール管理 (Firewall management) | **ファイアウォール ポリシーを使用してこのファイアウォールを管理する (Use a Firewall Policy to manage this firewall)** |
+    | ファイアウォール ポリシー (Firewall policy) | **新規追加 (Add new)** を選択 |
+    | ポリシー名 (Policy name) | **fw-policy** |
+    | リージョン (Region) | **East US** |
+    | ポリシー レベル (Policy Tier) | **Standard** |
+    | 仮想ネットワークの選択 (Choose a virtual network) | **既存のものを使用 (Use existing)** |
+    | 仮想ネットワーク (Virtual network) | **app-vnet** (RG1) |
+    | パブリック IP アドレス (Public IP address) | **新規追加 (Add new)**: **fwpip** |
+    | ファイアウォール管理 NIC を有効にする (Enable Firewall Management NIC) | **チェックを外す** |
 
-    [Learn more on creating a firewall](https://docs.microsoft.com/azure/firewall/tutorial-firewall-deploy-portal).
+    [ファイアウォールの作成について詳しくはこちら](https://learn.microsoft.com/ja-jp/azure/firewall/tutorial-firewall-deploy-portal)。
 
-1. Select **Review + create** and then select **Create**.
+1. **確認および作成 (Review + create)** を選択し、続けて **作成 (Create)** を選択します。
 
-## Update the Firewall Policy
+    >**注**: Azure Firewall のデプロイには数分（10 分程度）かかることがあります。デプロイの完了を待つ間に、次の「ファイアウォール ポリシーを更新する」に進んでもかまいません。
 
-1. In the portal, search for and select `Firewall Policies`. 
+## ファイアウォール ポリシーを更新する
 
-1. Select **fw-policy**.
+1. ポータルで `Firewall Policies`（ファイアウォール ポリシー）を検索して選択します。
 
-## Add an application rule
+1. **fw-policy** を選択します。
 
-1. In the **Settings** blade, select **Application rules** and then **Add a rule collection**.
+## アプリケーション規則を追加する
 
-1. Configure the application rule collection and then select **Add**. 
+1. 左側メニューの **設定 (Settings)** から **アプリケーション規則 (Application rules)** を選択し、**規則コレクションの追加 (Add a rule collection)** を選択します。
 
-    | Property               | Value                                     |
+1. アプリケーション規則コレクションを構成し、**追加 (Add)** を選択します。
+
+    | プロパティ | 値 |
     | :--------------------- | :---------------------------------------- |
-    | Name                   | `app-vnet-fw-rule-collection`         |
-    | Rule collection type   | **Application**                           |
-    | Priority               | `200`                                   |
-    | Rule collection action | **Allow**                                 |
-    | Rule collection group  | **DefaultApplicationRuleCollectionGroup** |
-    | Name             | `AllowAzurePipelines`                |
-    | Source type      | **IP address**                         |
-    | Source           | `10.1.0.0/23`                       |
-    | Protocol         | `https`                             |
-    | Destination type | **FQDN**                                  |
-    | Destination      | `dev.azure.com, azure.microsoft.com` |
+    | 名前 (Name) | `app-vnet-fw-rule-collection` |
+    | 規則コレクションの種類 (Rule collection type) | **アプリケーション (Application)** |
+    | 優先度 (Priority) | `200` |
+    | 規則コレクションのアクション (Rule collection action) | **許可 (Allow)** |
+    | 規則コレクション グループ (Rule collection group) | **DefaultApplicationRuleCollectionGroup** |
+    | 規則の名前 (Name) | `AllowAzurePipelines` |
+    | ソースの種類 (Source type) | **IP アドレス (IP address)** |
+    | ソース (Source) | `10.1.0.0/23` |
+    | プロトコル (Protocol) | `https` |
+    | 宛先の種類 (Destination type) | **FQDN** |
+    | 宛先 (Destination) | `dev.azure.com, azure.microsoft.com` |
 
-**Note**: The **AllowAzurePipelines** rule allows the web application to access Azure Pipelines. The rule allows the web application to access the Azure DevOps service and the Azure website.
+**注**: **AllowAzurePipelines** 規則により、Web アプリケーションは Azure Pipelines にアクセスできます。この規則は、Web アプリケーションから Azure DevOps サービスと Azure の Web サイトへのアクセスを許可します。
 
-## Add a network rule
+## ネットワーク規則を追加する
 
-1. In the **Settings** blade, select **Network rules** and then **Add a network collection**.
+1. 左側メニューの **設定 (Settings)** から **ネットワーク規則 (Network rules)** を選択し、**規則コレクションの追加 (Add a rule collection)** を選択します。
 
-1. Configure the network rule and then select **Add**.  
+1. ネットワーク規則を構成し、**追加 (Add)** を選択します。
 
-    | Property               | Value                                 |
+    | プロパティ | 値 |
     | :--------------------- | :------------------------------------ |
-    | Name                   | `app-vnet-fw-nrc-dns`               |
-    | Rule collection type   | **Network**                           |
-    | Priority               | `200`                        |
-    | Rule collection action | **Allow**                             |
-    | Rule collection group  | **DefaultNetworkRuleCollectionGroup** |
-    | Rule                  | **AllowDns**         |
-    | Source                | `10.1.0.0/23`      |
-    | Protocol              | **UDP**              |
-    | Destination ports     | `53`               |
-    | Destination addresses | **1.1.1.1, 1.0.0.1** |
+    | 名前 (Name) | `app-vnet-fw-nrc-dns` |
+    | 規則コレクションの種類 (Rule collection type) | **ネットワーク (Network)** |
+    | 優先度 (Priority) | `200` |
+    | 規則コレクションのアクション (Rule collection action) | **許可 (Allow)** |
+    | 規則コレクション グループ (Rule collection group) | **DefaultNetworkRuleCollectionGroup** |
+    | 規則の名前 (Rule) | **AllowDns** |
+    | ソースの種類 (Source type) | **IP アドレス (IP address)** |
+    | ソース (Source) | `10.1.0.0/23` |
+    | プロトコル (Protocol) | **UDP** |
+    | 宛先ポート (Destination ports) | `53` |
+    | 宛先の種類 (Destination type) | **IP アドレス (IP address)** |
+    | 宛先 (Destination addresses) | **1.1.1.1, 1.0.0.1** |
 
-## Verify the firewall and firewall policy status
+## ファイアウォールとファイアウォール ポリシーの状態を確認する
 
-1. In the portal search for and select **Firewall**. 
+1. ポータルで **Firewall**（ファイアウォール）を検索して選択します。
 
-1. View the **app-vnet-firewall** and ensure the **Provisioning state** is **Succeeded**. This may take a few minutes. 
+1. **app-vnet-firewall** を表示し、**プロビジョニング状態 (Provisioning state)** が **成功 (Succeeded)** になっていることを確認します。数分かかる場合があります。
 
-1. In the portal serach for and select **Firewall policies**.
+1. ポータルで **Firewall policies**（ファイアウォール ポリシー）を検索して選択します。
 
-1. View the **fw-policy** and ensure the **Provisioning state** is **Succeeded**. This may take a few minutes.
+1. **fw-policy** を表示し、**プロビジョニング状態 (Provisioning state)** が **成功 (Succeeded)** になっていることを確認します。数分かかる場合があります。
 
-## Learn more with online training
+## オンライン トレーニングでさらに学ぶ
 
-+ [Introduction to Azure Firewall](https://learn.microsoft.com/training/modules/introduction-azure-firewall/). In this module, you learn about how Azure Firewall features, rules, deployment options, and administration.
-+ [Introduction to Azure Firewall Manager](https://learn.microsoft.com/training/modules/intro-to-azure-firewall-manager/). In this moudle, you learn how Azure Firewall Manager provides central security policy and route management for cloud-based security perimeters.
++ [Azure Firewall の概要](https://learn.microsoft.com/ja-jp/training/modules/introduction-azure-firewall/)。このモジュールでは、Azure Firewall の機能、規則、デプロイ オプション、管理について学びます。
++ [Azure Firewall Manager の概要](https://learn.microsoft.com/ja-jp/training/modules/intro-to-azure-firewall-manager/)。このモジュールでは、Azure Firewall Manager がクラウドベースのセキュリティ境界に対して一元的なセキュリティ ポリシーとルート管理をどのように提供するかを学びます。
 
-## Key takeaways
+## 重要なポイント
 
-Congratulations on completing the exercise. Here are the main takeaways:
+演習の完了おめでとうございます。主なポイントは次のとおりです。
 
-+ Azure Firewall is a cloud-based security service that protects your Azure virtual network resources from incoming and outgoing threats.
-+ An Azure firewall policy is a resource that contains one or more collections of NAT, network, and application rules.
-+ Network rules allow or deny traffic based on IP addresses, ports, and protocols.
-+ Application rules allow or deny traffic based on fully qualified domain names (FQDNs), URLs, and HTTP/HTTPS protocols.
++ Azure Firewall は、Azure 仮想ネットワーク リソースを受信および送信の脅威から保護するクラウドベースのセキュリティ サービスです。
++ Azure ファイアウォール ポリシーは、NAT 規則、ネットワーク規則、アプリケーション規則のコレクションを 1 つ以上含むリソースです。
++ ネットワーク規則は、IP アドレス、ポート、プロトコルに基づいてトラフィックを許可または拒否します。
++ アプリケーション規則は、完全修飾ドメイン名 (FQDN)、URL、HTTP/HTTPS プロトコルに基づいてトラフィックを許可または拒否します。

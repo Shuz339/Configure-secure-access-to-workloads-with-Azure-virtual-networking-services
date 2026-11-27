@@ -4,9 +4,9 @@ exclude:
   - .github/
 header_pages:
   - index.html
-author: Microsoft Learning
+author: "日本語訳 (非公式) - 原文: Microsoft Learning"
 twitter_username: mslearning
-github_username:  MicrosoftLearning
+github_username:  Shuz339
 plugins:
   - jekyll-sitemap
   - jekyll-mentions

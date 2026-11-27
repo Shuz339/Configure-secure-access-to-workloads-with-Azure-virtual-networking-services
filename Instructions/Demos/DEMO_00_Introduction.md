@@ -1,40 +1,38 @@
 ---
 demo:
-    title: 'Demonstration: Student materials and lab environment (adjust)'
-    module: 'Guided Project - Configure secure access to workloads with Azure virtual networking services'
+    title: 'デモ: 受講者用教材とラボ環境（環境に合わせて調整）'
+    module: 'ガイド付きプロジェクト - Azure 仮想ネットワーク サービスを使用してワークロードへのセキュリティで保護されたアクセスを構成する'
 ---
-## Demonstration - Student materials and lab environment (optional)
+## デモ - 受講者用教材とラボ環境（任意）
 
-Use this demonstration to show students how to access the lab environment and student materials. You can do this at the beginning of class or before the next demonstration. 
+このデモでは、ラボ環境と受講者用教材へのアクセス方法を受講者に紹介します。クラスの冒頭、または次のデモの前に実施できます。
 
-### Show students the lab environment (adjust for your lab hoster)
+### ラボ環境を紹介する（ご利用のラボ ホスターに合わせて調整）
 
-- Discuss how students access the lab environment. 
+- 受講者がラボ環境にアクセスする方法を説明します。
 
-- Explain how to sign-in to the virtual machine host.
+- 仮想マシン ホストへのサインイン方法を説明します。
 
-- Explain how to access the [Azure portal](https://portal.azure.com). It is preferred to open the Azure portal in the lab environment instead of a separate window. Ask for a show of hands on how many students have used the portal. 
+- [Azure portal](https://portal.azure.com) へのアクセス方法を説明します。別ウィンドウではなく、ラボ環境内で Azure portal を開くことを推奨します。ポータルを使ったことがある受講者に挙手してもらいましょう。
 
-- Explain what resources have already been configured for the labs.
+- ラボ用に事前に構成済みのリソースを説明します。
 
-- Review how to use the lab instructions. 
+- ラボ手順の使い方を説明します。
 
-- Add other topics specific to your hoster. 
+- その他、ご利用のホスター固有のトピックを追加します。
 
-### Show students their course materials.
+### 受講者用の教材を紹介する
 
-- Access the [Microsoft Learn page](https://learn.microsoft.com).
+- [Microsoft Learn のページ](https://learn.microsoft.com/ja-jp/)にアクセスします。
 
-- Discuss that Microsoft Learn is a great source for all Azure documentation, training, certifications, and assessments. 
+- Microsoft Learn は、Azure のドキュメント、トレーニング、認定資格、評価に関する優れた情報源であることを説明します。
 
-- Select **Learning Paths** and then search for the **Configure secure access to your workloads using Azure virtual networking** learning path.
+- **ラーニング パス (Learning Paths)** を選択し、**Configure secure access to your workloads using Azure virtual networking**（Azure 仮想ネットワークを使用してワークロードへのセキュリティで保護されたアクセスを構成する）ラーニング パスを検索します。
 
-- Discuss that the content in the learning path is specific to this assessment, but there is much more storage content they can review.
+- ラーニング パスの内容はこの評価に特化したものですが、ほかにも参照できるコンテンツが多数あることを説明します。
 
-- Explain the content is reference material and there isn't a 1:1 mapping with the classroom presentations.
+- コンテンツは参考資料であり、教室でのプレゼンテーションと 1 対 1 で対応しているわけではないことを説明します。
 
-- Discuss that each of these modules may have additional hands-on activities. You will identify these activities as the course progresses. 
+- 各モジュールには追加のハンズオン アクティビティが含まれている場合があることを説明します。コースの進行に合わせて、これらのアクティビティを紹介します。
 
-- Ask the students to locate and bookmark the learning path.
-
- 
+- 受講者にラーニング パスを見つけてブックマークしてもらいます。

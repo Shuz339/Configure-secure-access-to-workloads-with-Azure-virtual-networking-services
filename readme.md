@@ -1,25 +1,59 @@
-# Configure secure access to workloads with Azure virtual networking services
+# Azure 仮想ネットワーク サービスを使用してワークロードへのセキュリティで保護されたアクセスを構成する（日本語版ラボ手順）
 
-Link to demonstrations and labs **[HTML version](https://microsoftlearning.github.io/Configure-secure-access-to-workloads-with-Azure-virtual-networking-services/)**.
+このリポジトリは、Microsoft Learning が公開している
+[Configure-secure-access-to-workloads-with-Azure-virtual-networking-services](https://github.com/MicrosoftLearning/Configure-secure-access-to-workloads-with-Azure-virtual-networking-services)
+のラボ手順を、研修用に日本語へ翻訳したものです。
 
-**Are you an MCT?** - Have a look at our [GitHub User Guide for MCTs](https://microsoftlearning.github.io/MCT-User-Guide/)
+> **注意**: 本リポジトリは Microsoft の公式翻訳ではありません。研修での利用を目的とした非公式の日本語訳です。内容に差異がある場合は原文（英語）を正としてください。原文は MIT ライセンスで公開されています（[LICENSE](LICENSE) を参照）。
 
-## What are we doing?
+## 受講者の皆さまへ: ラボの進め方
 
-- To support this course, we will need to make frequent updates to the course content to keep it current with the Microsoft services used in the course. We are publishing the lab instructions and lab files on GitHub to allow for open contributions between the course authors and MCTs (Microsoft Certified Trainer) to keep the content current with product changes.
+演習は **01 から順番に** 実施してください。後の演習は、前の演習で作成したリソースを使用します。
 
-- We hope this brings a sense of collaboration to the labs like we have never had before - when a Microsoft service such as Azure or Microsoft 365 changes and you find it first during a live delivery, go ahead and make an enhancement right in the lab source. Help your fellow MCTs.
+| # | 演習 | 所要時間 | 内容 |
+| --- | --- | --- | --- |
+| 01 | [仮想ネットワークの作成と構成](Instructions/Labs/LAB_01_virtual_networks.md) | 20 分 | VNet、サブネット、VNet ピアリング |
+| 02 | [ネットワーク セキュリティ グループの作成と構成](Instructions/Labs/LAB_02_security_groups.md) | 25 分 | VM のデプロイ、ASG、NSG、セキュリティ規則 |
+| 03 | [Azure Firewall の作成と構成](Instructions/Labs/LAB_03_firewall.md) | 25 分 | Azure Firewall、ファイアウォール ポリシー、アプリケーション規則 / ネットワーク規則 |
+| 04 | [ネットワーク ルーティングの構成](Instructions/Labs/LAB_04_route.md) | 20 分 | ルート テーブル、ユーザー定義ルート |
+| 05 | [DNS ゾーンの作成と DNS 設定の構成](Instructions/Labs/LAB_05_domain_name.md) | 20 分 | プライベート DNS ゾーン、仮想ネットワーク リンク、レコード セット |
 
-## How should I use this repository??
+### 事前に確認すること
 
-- The instructor materials are your primary source for teaching the course content.
+- **共同作成者 (Contributor)** 以上のロールが割り当てられた Azure サブスクリプションが必要です。
+- ブラウザーで [Azure portal](https://portal.azure.com) にサインインできることを確認してください。
+- 手順中のボタン名・メニュー名は「日本語表示の表記 (英語表示の表記)」の形式で併記しています。ポータルの表示言語はどちらでも進められます。
+- 指定のない設定項目は、すべて **既定値のまま** にしてください。
+- すべてのリソースは、リソース グループ **RG1**、リージョン **East US** に作成します。
 
-- These files on GitHub are designed to be used in the course labs, which use the hosted lab environment.
+### 演習で作成する主なリソース
 
-- It is recommended that for every delivery, trainers check GitHub for any changes that may have been made to support the latest Microsoft cloud services and get the latest files for their delivery.
+| 演習 | リソース名 |
+| --- | --- |
+| 01 | `app-vnet`（frontend: 10.1.0.0/24、backend: 10.1.1.0/24）、`hub-vnet`（AzureFirewallSubnet: 10.0.0.0/26）、ピアリング `app-vnet-to-hub` / `hub-to-app-vnet` |
+| 02 | `VM1`、`VM2`（テンプレートでデプロイ）、`app-frontend-asg`、`app-vnet-nsg` |
+| 03 | `AzureFirewallSubnet`（app-vnet: 10.1.63.0/26）、`app-vnet-firewall`、`fw-policy`、`fwpip` |
+| 04 | `app-vnet-firewall-rt`、ルート `outbound-firewall` |
+| 05 | `private.contoso.com`、`app-vnet-link`、A レコード `backend` |
 
-## How do I contribute?
+### ラボ終了後
 
-- Any MCT (Microsoft Certified Trainer) can submit a pull request to the code or content in the GitHub repro. Microsoft and the course author will then triage and include content and lab code changes as needed.
+Azure Firewall や仮想マシンは稼働している間、料金が発生します。ご自身のサブスクリプションで実施した場合は、すべての演習終了後に **リソース グループ RG1 を削除** してください（手順は演習 05 の最後に記載しています）。
 
-- You can submit bugs, changes, improvement, and ideas. Find a new Azure or Microsoft 365 feature before we have? Submit a new demo!
+## 講師向け資料（デモ）
+
+| デモ |
+| --- |
+| [受講者用教材とラボ環境](Instructions/Demos/DEMO_00_Introduction.md) |
+| [仮想ネットワークとピアリングの作成と構成](Instructions/Demos/DEMO_01_virtual_networks.md) |
+| [ネットワーク セキュリティ グループの作成と構成](Instructions/Demos/DEMO_02_security_groups.md) |
+| [Azure Firewall の作成と構成](Instructions/Demos/DEMO_03_firewall.md) |
+| [ネットワーク ルーティングの作成と構成](Instructions/Demos/DEMO_04_route.md) |
+| [Azure DNS の作成と構成](Instructions/Demos/DEMO_05_domain_name.md) |
+
+## ファイル構成
+
+- `Instructions/Labs/` … 演習の手順（日本語）と VM デプロイ用テンプレート (`azuredeploy.json`)
+- `Instructions/Demos/` … 講師用デモ手順（日本語）
+- `Instructions/Media/` … アーキテクチャ図
+- `Allfiles/Labs/All-Labs/` … 前提リソースを再作成するための ARM テンプレート

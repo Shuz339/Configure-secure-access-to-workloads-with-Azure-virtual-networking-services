@@ -1,45 +1,43 @@
 ---
 demo:
-    title: 'Demonstration: Create and configure Azure DNS'
-    module: 'Guided Project - Configure secure access to workloads with Azure virtual networking services'
+    title: 'デモ: Azure DNS の作成と構成'
+    module: 'ガイド付きプロジェクト - Azure 仮想ネットワーク サービスを使用してワークロードへのセキュリティで保護されたアクセスを構成する'
 ---
-## Demonstration – Create and configure Azure DNS
+## デモ – Azure DNS の作成と構成
 
-In this demonstration, you will explore Azure DNS.
+このデモでは、Azure DNS について確認します。
 
-[Tutorial: Host your domain and subdomain - Azure DNS](https://docs.microsoft.com/azure/dns/dns-delegate-domain-azure-dns)
+[チュートリアル: ドメインとサブドメインをホストする - Azure DNS](https://learn.microsoft.com/ja-jp/azure/dns/dns-delegate-domain-azure-dns)
 
+**プライベート DNS ゾーンを作成する**
 
-**Create a private DNS zone**
+1. Azure portal にアクセスします。
 
-1. Access the Azure Portal.
+1. **DNS ゾーン (DNS zones)** サービスを検索します。
 
-1. Search for the **DNS zones** service.
+1. **DNS ゾーン** を作成し、ゾーンの目的を説明します。名前には contoso.internal.com などを使用できます。
 
-1. Create a **DNS zone** and explain the purpose of the zone. For a name you can use contoso.internal.com.
+1. DNS ゾーンが作成されるのを待ちます。必要に応じてページを **最新の情報に更新 (Refresh)** します。
 
-1.  Wait for the DNS zone to be created. You may need to **Refresh** the page.
+**DNS レコード セットを追加する**
 
-**Add a DNS record set**
+[チュートリアル: ゾーン リソース レコードを参照するエイリアス レコードを作成する](https://learn.microsoft.com/ja-jp/azure/dns/tutorial-alias-rr)
 
+1. ゾーンが作成されたら、**+ レコード セット (+ Record Set)** を選択します。
 
-[Tutorial: Create an alias record to refer to a zone resource record](https://learn.microsoft.com/azure/dns/tutorial-alias-rr)
+1. **種類 (Type)** ドロップダウンで、さまざまなレコードの種類を表示します。各レコードの種類の用途を説明します。レコードの種類を変えると、入力するレコード情報が変わることを確認します。
 
-1. Once your zone is created, select **+Record Set**.
+1. 例として **A** レコードを作成します。
 
-1. Use the **Type** drop-down to view the different types of records. Review how the different record types are used. Notice how the record information changes as you select different record types.
+**自動登録のために VNet をリンクする**
 
-1. Create an **A** record as an example. 
+1. DNS ゾーンがデプロイされたら、受講者と一緒に概要ページを確認します。
+1. 仮想ネットワーク リンクを作成して、プライベート DNS ゾーンを仮想ネットワークにリンクします。
+1. 左側のウィンドウで **仮想ネットワーク リンク (Virtual network links)** を選択します。
+1. **追加 (Add)** を選択します。
+1. **リンク名 (Link name)** に「myLink」と入力します。
+1. **仮想ネットワーク (Virtual network)** で「myAzureVNet」を選択します。
+1. **自動登録を有効にする (Enable auto registration)** チェック ボックスをオンにします。
+1. **OK** を選択します。
 
-**Link VNet for auto registration**
-
-1.	Once the DNS Zone is deployed review the overview page with the students.
-1.	link the private DNS zone to a virtual network, by creating a virtual network link.
-1.	On the left pane, select Virtual network links.
-1.	Select Add.
-1.	Type myLink for the Link name.
-1.	For Virtual network, select myAzureVNet.
-1.	Select the Enable auto registration check box.
-1.	Select OK.
-
->**Note**: Students should now be able to complete LAB_05
+>**注**: これで受講者は LAB_05 を実施できます。

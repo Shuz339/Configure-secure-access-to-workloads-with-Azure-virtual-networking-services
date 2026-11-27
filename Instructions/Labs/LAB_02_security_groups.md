@@ -1,8 +1,8 @@
 ---
 lab:
-  title: 'Exercise 02: Create and configure network security groups'
-  module: Guided Project - Configure secure access to workloads with Azure virtual networking services
-  description: Create and confgure network and application security groups. 
+  title: '演習 02: ネットワーク セキュリティ グループの作成と構成'
+  module: ガイド付きプロジェクト - Azure 仮想ネットワーク サービスを使用してワークロードへのセキュリティで保護されたアクセスを構成する
+  description: ネットワーク セキュリティ グループとアプリケーション セキュリティ グループを作成して構成します。
   duration: 25 minutes
   level: 300
   islab: true
@@ -12,150 +12,149 @@ lab:
   - Application security groups
 ---
 
-# Exercise 02: Create and configure network security groups
+# 演習 02: ネットワーク セキュリティ グループの作成と構成
 
-## Scenario
+> **表記について**: 画面上のボタンやメニュー名は、日本語表示の Azure portal の表記を先に、英語表示の表記を括弧内に記載しています。ポータルの更新により表記が多少異なる場合があります。
 
-Your organization requires the network traffic in the app-vnet to be tightly controlled. You identify these requirements.
-+ The frontend subnet has web servers that can be accessed from the internet. An **application security group** (ASG) is required for those servers. The ASG should be associated with any virtual machine interface that is part of the group. This will allow the web servers to be easily managed. 
-+ The backend subnet has database servers used by the frontend web servers. A **network security group** (NSG) is required to control this traffic. The NSG should be associated with any virtual machine interface that will be accessed by the web servers. 
-+ For testing, a virtual machine should be installed in the frontend subnet (VM1) and the backend subnet (VM2).  The IT group has provided an Azure resource manager template to deploy these **Ubuntu servers**. 
+## シナリオ
 
-## Skilling tasks
+あなたの組織では、app-vnet 内のネットワーク トラフィックを厳密に制御する必要があります。要件は次のとおりです。
 
-+ Create a network security group.
-+ Create network security group rules.
-+ Associate a network security group to a subnet.
-+ Create and use application security groups in network security group rules.
++ frontend サブネットには、インターネットからアクセスされる Web サーバーがあります。これらのサーバー用に **アプリケーション セキュリティ グループ** (ASG) が必要です。ASG は、グループに属するすべての仮想マシンのネットワーク インターフェイスに関連付けます。これにより、Web サーバーを簡単に管理できるようになります。
++ backend サブネットには、frontend の Web サーバーが使用するデータベース サーバーがあります。このトラフィックを制御するために **ネットワーク セキュリティ グループ** (NSG) が必要です。
++ テスト用に、frontend サブネット (VM1) と backend サブネット (VM2) にそれぞれ仮想マシンを配置します。IT 部門から、これらの **Ubuntu サーバー**をデプロイするための Azure Resource Manager テンプレートが提供されています。
 
+## 習得するスキル
 
++ ネットワーク セキュリティ グループを作成する
++ ネットワーク セキュリティ グループの規則を作成する
++ ネットワーク セキュリティ グループをサブネットに関連付ける
++ アプリケーション セキュリティ グループを作成し、ネットワーク セキュリティ グループの規則で使用する
 
-## Architecture diagram
+## アーキテクチャ図
 
-![Diagram that shows one ASG and NSG associated to a virtual network.](../Media/task-2.png)
+![仮想ネットワークに関連付けられた ASG と NSG を示す図。](../Media/task-2.png)
 
+## 所要時間の目安: 25 分
 
+## 演習の手順
 
-## Estimated timing: 25 minutes
+## 演習用のネットワーク インフラストラクチャを作成する
 
-## Exercise instructions
+**注:** この演習では、演習 01 で作成した仮想ネットワークとサブネットが必要です。これらのリソースをデプロイする必要がある場合は、[テンプレート](https://github.com/Shuz339/Configure-secure-access-to-workloads-with-Azure-virtual-networking-services/blob/main/Allfiles/Labs/All-Labs/create-vnet-subnets-template.json)が用意されています。
 
-## Create the network infrastructure for the exercise
+1. ポータル右上のアイコン（**>_**）を使用して **Cloud Shell** セッションを起動します。または、`https://shell.azure.com` に直接アクセスします。
 
-**Note:** This exercise requires the Lab 01 virtual networks and subnets to be installed. A [template](https://github.com/MicrosoftLearning/Configure-secure-access-to-workloads-with-Azure-virtual-networking-services/blob/main/Allfiles/Labs/All-Labs/create-vnet-subnets-template.json) is provided if you need to deploy those resources.
+1. **Bash** または **PowerShell** の選択を求められた場合は、**PowerShell** を選択します。
 
-1. Use the icon (top right) to launch a **Cloud Shell** session. Alternately, navigate directly to `https://shell.azure.com`.
+1. この作業ではストレージは不要です。**ストレージ アカウントは必要ありません (No storage account required)** を選択し、ご自身のサブスクリプションを選択して **適用 (Apply)** します。
 
-1. If prompted to select either **Bash** or **PowerShell**, select **PowerShell**.
+1. 次のコマンドを使用して、この演習に必要な仮想マシンをデプロイします。
 
-1. Storage is not required for this task Select your subscription. **Apply** your changes. 
-
-1. Use these commands to deploy the virtual machines required for this exercise.
-
->**Note**: If the deployment fails for capacity restriction, edit the template and change the "location" value. 
+    >**注**: 容量制限によりデプロイが失敗した場合は、テンプレートを編集して "location" の値を変更してください。
 
    ```powershell
    $RGName = "RG1"
-   
-   New-AzResourceGroupDeployment -ResourceGroupName $RGName -TemplateUri https://raw.githubusercontent.com/MicrosoftLearning/Configure-secure-access-to-workloads-with-Azure-virtual-networking-services/main/Instructions/Labs/azuredeploy.json
+
+   New-AzResourceGroupDeployment -ResourceGroupName $RGName -TemplateUri https://raw.githubusercontent.com/Shuz339/Configure-secure-access-to-workloads-with-Azure-virtual-networking-services/main/Instructions/Labs/azuredeploy.json
    ```
-  
-1. In the portal search for and select `virtual machines`. Verify both vm1 and vm2 are **Running**.
 
-## Create Application Security Group
+    > **ヒント**: Cloud Shell へのコマンドの貼り付けは、右クリックまたは **Ctrl + Shift + V**（ブラウザーによっては **Ctrl + V**）で行えます。デプロイには数分かかります。`ProvisioningState : Succeeded` と表示されれば成功です。
 
-[Application security groups (ASGs)](https://learn.microsoft.com/azure/virtual-network/application-security-groups) let you group together servers with similar functions. For example, all the web servers hosting your application. 
+1. ポータルで `virtual machines`（仮想マシン）を検索して選択します。**VM1** と **VM2** の両方が **実行中 (Running)** であることを確認します。
 
-1. In the portal, search for and select `Application security groups`.
-   
-1. Select **+ Create** and configure the application security group. 
+## アプリケーション セキュリティ グループを作成する
 
-    | Property       | Value                        |
+[アプリケーション セキュリティ グループ (ASG)](https://learn.microsoft.com/ja-jp/azure/virtual-network/application-security-groups) を使用すると、似た機能を持つサーバーをグループ化できます。たとえば、アプリケーションをホストしているすべての Web サーバーなどです。
+
+1. ポータルで `Application security groups`（アプリケーション セキュリティ グループ）を検索して選択します。
+
+1. **+ 作成 (+ Create)** を選択し、アプリケーション セキュリティ グループを構成します。
+
+    | プロパティ | 値 |
     | :------------- | :--------------------------- |
-    | Subscription   | **Select your subscription** |
-    | Resource group | **RG1**                      |
-    | Name           | `app-frontend-asg`          |
-    | Region         | **East US**                  |
+    | サブスクリプション (Subscription) | **ご自身のサブスクリプションを選択** |
+    | リソース グループ (Resource group) | **RG1** |
+    | 名前 (Name) | `app-frontend-asg` |
+    | リージョン (Region) | **East US** |
 
-1. Select **Review + create** and then select **Create**.
+1. **確認および作成 (Review + create)** を選択し、続けて **作成 (Create)** を選択します。
 
-**Note**: You are creating the application security group in the same region as the existing virtual network.
+**注**: アプリケーション セキュリティ グループは、既存の仮想ネットワークと同じリージョンに作成します。
 
-**Associate the application security group to the network interface of the VM**
+**アプリケーション セキュリティ グループを VM のネットワーク インターフェイスに関連付ける**
 
-1. In the Azure portal, search for and select `VM1`.
+1. Azure portal で `VM1` を検索して選択します。
 
-1. In the **Networking** blade, select **Application security groups** and then select **Add application security groups**.
+1. 左側メニューの **ネットワーク (Networking)**（**ネットワーク設定 (Network settings)**）を開き、**アプリケーション セキュリティ グループ (Application security groups)** タブから **アプリケーション セキュリティ グループの追加 (Add application security groups)** を選択します。
 
-1. Select the **app-frontend-asg** and then select **Add**.
-   
-## Create and Associate the Network Security Group
+1. **app-frontend-asg** を選択し、**追加 (Add)** を選択します。
 
-[Network security groups (NSGs)](https://learn.microsoft.com/azure/virtual-network/network-security-groups-overview) secure network traffic in a virtual network. 
+## ネットワーク セキュリティ グループを作成して関連付ける
 
-1. In the portal search for and select `Network security group`.
+[ネットワーク セキュリティ グループ (NSG)](https://learn.microsoft.com/ja-jp/azure/virtual-network/network-security-groups-overview) は、仮想ネットワーク内のネットワーク トラフィックを保護します。
 
-1. Select **+ Create** and configure the network security group. 
+1. ポータルで `Network security group`（ネットワーク セキュリティ グループ）を検索して選択します。
 
-    | Property       | Value                        |
+1. **+ 作成 (+ Create)** を選択し、ネットワーク セキュリティ グループを構成します。
+
+    | プロパティ | 値 |
     | :------------- | :--------------------------- |
-    | Subscription   | **Select your subscription** |
-    | Resource group | **RG1**                      |
-    | Name           | `app-vnet-nsg`            |
-    | Region         | **East US**                  |
+    | サブスクリプション (Subscription) | **ご自身のサブスクリプションを選択** |
+    | リソース グループ (Resource group) | **RG1** |
+    | 名前 (Name) | `app-vnet-nsg` |
+    | リージョン (Region) | **East US** |
 
-1. Select **Review + create** and then select **Create**.
+1. **確認および作成 (Review + create)** を選択し、続けて **作成 (Create)** を選択します。
 
-**Associate the NSG with the app-vnet backend subnet.**
+**NSG を app-vnet の backend サブネットに関連付ける**
 
-NSGs can be associated with subnets and/or individual network interfaces attached to Azure virtual machines. 
+NSG は、サブネット、または Azure 仮想マシンに接続された個々のネットワーク インターフェイス（あるいはその両方）に関連付けることができます。
 
-1. Select **Go to resource** or navigate to the **app-vnet-nsg** resource.
+1. **リソースに移動 (Go to resource)** を選択するか、**app-vnet-nsg** リソースに移動します。
 
-1. In the **Settings** blade select **Subnets**.
+1. 左側メニューの **設定 (Settings)** から **サブネット (Subnets)** を選択します。
 
-1. Select **+ Associate**
+1. **+ 関連付け (+ Associate)** を選択します。
 
-1. Select **app-vnet (RG1)** and then the **Backend** subnet. Select **OK**.
+1. **app-vnet (RG1)** を選択し、続けて **backend** サブネットを選択します。**OK** を選択します。
 
-## Create Network Security Group rules
+## ネットワーク セキュリティ グループの規則を作成する
 
-An NSG use [security rules](https://learn.microsoft.com/azure/virtual-network/network-security-group-how-it-works) to filter inbound and outbound network traffic. 
+NSG は[セキュリティ規則](https://learn.microsoft.com/ja-jp/azure/virtual-network/network-security-group-how-it-works)を使用して、受信および送信のネットワーク トラフィックをフィルター処理します。
 
-1. In the search box at the top of the portal, enter **Network security groups**. Select Network security groups in the search results.
+1. ポータル上部の検索ボックスに **Network security groups**（ネットワーク セキュリティ グループ）と入力し、検索結果からネットワーク セキュリティ グループを選択します。
 
-1. Select **app-vnet-nsg** from the list of network security groups.
+1. ネットワーク セキュリティ グループの一覧から **app-vnet-nsg** を選択します。
 
-1. In the **Settings** blade, select **Inbound security rules**.
+1. 左側メニューの **設定 (Settings)** から **受信セキュリティ規則 (Inbound security rules)** を選択します。
 
-1. Select **+ Add** and configure an inbound security rule. 
+1. **+ 追加 (+ Add)** を選択し、受信セキュリティ規則を構成します。
 
-    | Property                               | Value                          |
+    | プロパティ | 値 |
     | :------------------------------------- | :----------------------------- |
-    | Source                                 | **Any**                        |
-    | Source port ranges                     | **\***                         |
-    | Destination                            | **Application Security group** |
-    | Destination application security group | **app-frontend-asg**            |
-    | Service                                | **SSH**                        |
-    | Action                                 | **Allow**                      |
-    | Priority                               | **100**                        |
-    | Name                                   | **AllowSSH**                   |
+    | ソース (Source) | **Any** |
+    | ソース ポート範囲 (Source port ranges) | **\*** |
+    | 宛先 (Destination) | **Application security group** |
+    | 宛先のアプリケーション セキュリティ グループ (Destination application security group) | **app-frontend-asg** |
+    | サービス (Service) | **SSH** |
+    | アクション (Action) | **許可 (Allow)** |
+    | 優先度 (Priority) | **100** |
+    | 名前 (Name) | **AllowSSH** |
 
+1. **追加 (Add)** を選択して規則を作成します。
 
-## Learn more with online training
+## オンライン トレーニングでさらに学ぶ
 
-+ [Filter network traffic with a network security group using the Azure portal](https://learn.microsoft.com/training/modules/filter-network-traffic-network-security-group-using-azure-portal/). In this module, you focus on filtering network traffic using Network Security Groups (NSGs) in the Azure portal. Learn how to create, configure, and apply NSGs for improved network security.
-+ [Secure and isolate access to Azure resources by using network security groups and service endpoints](https://learn.microsoft.com/training/modules/secure-and-isolate-with-nsg-and-service-endpoints/). In this module, you learn about network security groups and how to restrict network connectivity. 
++ [Azure portal を使用してネットワーク セキュリティ グループでネットワーク トラフィックをフィルター処理する](https://learn.microsoft.com/ja-jp/training/modules/filter-network-traffic-network-security-group-using-azure-portal/)。このモジュールでは、Azure portal でネットワーク セキュリティ グループ (NSG) を使用したネットワーク トラフィックのフィルター処理に焦点を当てます。ネットワーク セキュリティを強化するための NSG の作成、構成、適用方法を学びます。
++ [ネットワーク セキュリティ グループとサービス エンドポイントを使用して Azure リソースへのアクセスをセキュリティで保護し、分離する](https://learn.microsoft.com/ja-jp/training/modules/secure-and-isolate-with-nsg-and-service-endpoints/)。このモジュールでは、ネットワーク セキュリティ グループと、ネットワーク接続を制限する方法について学びます。
 
-## Key takeaways
+## 重要なポイント
 
-Congratulations on completing the exercise. Here are the main takeaways:
+演習の完了おめでとうございます。主なポイントは次のとおりです。
 
-+ Application security groups let you organize virtual machines and define network security policies based on your organization's applications.
-+ An Azure network security group is used to filter network traffic between Azure resources in an Azure virtual network.
-+ You can associate zero, or one, network security group to each virtual network subnet and network interface in a virtual machine. 
-+ A network security group contains security rules that allow or deny inbound network traffic to, or outbound network traffic from, Azure resources.
-+ You join virtual machines to an application security group. Then you use the application security group as a source or destination in the network security group rules.
-
-
-
++ アプリケーション セキュリティ グループを使用すると、仮想マシンを整理し、組織のアプリケーションに基づいてネットワーク セキュリティ ポリシーを定義できます。
++ Azure ネットワーク セキュリティ グループは、Azure 仮想ネットワーク内の Azure リソース間のネットワーク トラフィックをフィルター処理するために使用します。
++ 各仮想ネットワーク サブネットと、仮想マシンの各ネットワーク インターフェイスには、0 個または 1 個のネットワーク セキュリティ グループを関連付けることができます。
++ ネットワーク セキュリティ グループには、Azure リソースへの受信トラフィック、または Azure リソースからの送信トラフィックを許可または拒否するセキュリティ規則が含まれます。
++ 仮想マシンをアプリケーション セキュリティ グループに参加させ、そのアプリケーション セキュリティ グループをネットワーク セキュリティ グループ規則のソースまたは宛先として使用します。

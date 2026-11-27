@@ -1,8 +1,8 @@
 ---
 lab:
-  title: 'Exercise 01: Create and configure virtual networks'
-  module: Guided Project - Configure secure access to workloads with Azure virtual networking services
-  description: Create and configure virtual networks, subnets, and peering. 
+  title: '演習 01: 仮想ネットワークの作成と構成'
+  module: ガイド付きプロジェクト - Azure 仮想ネットワーク サービスを使用してワークロードへのセキュリティで保護されたアクセスを構成する
+  description: 仮想ネットワーク、サブネット、ピアリングを作成して構成します。
   duration: 20 minutes
   level: 300
   islab: true
@@ -11,103 +11,108 @@ lab:
     - Azure Virtual Network
 ---
 
-# Exercise 01: Create and configure virtual networks
+# 演習 01: 仮想ネットワークの作成と構成
 
-## Scenario
+> **表記について**: 画面上のボタンやメニュー名は、日本語表示の Azure portal の表記を先に、英語表示の表記を括弧内に記載しています（例: **確認および作成 (Review + create)**）。表のプロパティ名も同様です。ポータルの更新により表記が多少異なる場合があります。
 
-Your organization is migrating a web-based application to Azure. Your first task is to put in place the virtual networks and subnets. You also need to securely peer the virtual networks. You identify these requirements.	
-+ Two virtual networks are required, **app-vnet** and **hub-vnet**. This simulates a hub and spoke network architecture. 
-+ The app-vnet will host the application. This virtual network requires two subnets. The **frontend subnet** will host the web servers. The **backend subnet** will host the database servers.
-+ The hub-vnet only requires a subnet for the firewall. 
-+ The two virtual networks must be able to communicate with each other securely and privately through **virtual network peering**. 
-+ Both virtual networks should be in the same region. 
+## シナリオ
 
-## Skilling tasks
+あなたの組織は、Web ベースのアプリケーションを Azure に移行しようとしています。最初のタスクは、仮想ネットワークとサブネットを用意することです。また、仮想ネットワーク同士を安全にピアリングする必要があります。要件は次のとおりです。
 
-+ Create a virtual network.
-+ Create a subnet.
-+ Configure vnet peering.
++ **app-vnet** と **hub-vnet** の 2 つの仮想ネットワークが必要です。これはハブ アンド スポーク型のネットワーク アーキテクチャを模したものです。
++ app-vnet はアプリケーションをホストします。この仮想ネットワークには 2 つのサブネットが必要です。**frontend サブネット**には Web サーバーを、**backend サブネット**にはデータベース サーバーを配置します。
++ hub-vnet にはファイアウォール用のサブネットだけが必要です。
++ 2 つの仮想ネットワークは、**仮想ネットワーク ピアリング**によって安全かつプライベートに相互通信できる必要があります。
++ 両方の仮想ネットワークは同じリージョンに配置します。
 
+## 習得するスキル
 
++ 仮想ネットワークを作成する
++ サブネットを作成する
++ VNet ピアリングを構成する
 
-## Architecture diagram
+## アーキテクチャ図
 
-![Diagram that shows two virtual networks that are peered.](../Media/task-1.png)
+![ピアリングされた 2 つの仮想ネットワークを示す図。](../Media/task-1.png)
 
-## Estimated timing: 20 minutes
+## 所要時間の目安: 20 分
 
-## Exercise instructions
+## 演習の手順
 
-**Note**: To complete this lab you will need an [Azure subscription](https://azure.microsoft.com/free/) with **Contributor** RBAC role assigned. In this lab, when you are asked to create a resource, for any properties that are not specified, use the default value.
+**注**: このラボを完了するには、**共同作成者 (Contributor)** の RBAC ロールが割り当てられた [Azure サブスクリプション](https://azure.microsoft.com/free/)が必要です。このラボでリソースの作成を求められた際、指定されていないプロパティはすべて既定値のままにしてください。
 
-## Create hub and spoke virtual networks and subnets
+## ハブ アンド スポークの仮想ネットワークとサブネットを作成する
 
-An [Azure virtual network](https://learn.microsoft.com/azure/virtual-network/virtual-networks-overview) enables many types of Azure resources to securely communicate with each other, the internet, and on-premises networks. All Azure resources in a virtual network are deployed into [subnets](https://learn.microsoft.com/azure/virtual-network/virtual-network-manage-subnet?tabs=azure-portal) within the virtual network. 
+[Azure 仮想ネットワーク](https://learn.microsoft.com/ja-jp/azure/virtual-network/virtual-networks-overview)を使用すると、さまざまな種類の Azure リソースが、互いに、インターネットと、そしてオンプレミス ネットワークと安全に通信できます。仮想ネットワーク内のすべての Azure リソースは、仮想ネットワーク内の[サブネット](https://learn.microsoft.com/ja-jp/azure/virtual-network/virtual-network-manage-subnet?tabs=azure-portal)にデプロイされます。
 
-1. Sign in to the **Azure portal** - `https://portal.azure.com`.
-   
-1. Search for and select `Virtual Networks`.
-   
-1. Select **+ Create** and complete the configuration of the **app-vnet**. This  virtual network requires two subnets, **frontend** and **backend**. 
+1. **Azure portal** (`https://portal.azure.com`) にサインインします。
 
-    | Property             | Value           |
+1. ポータル上部の検索ボックスで `Virtual Networks`（または `仮想ネットワーク`）を検索して選択します。
+
+1. **+ 作成 (+ Create)** を選択し、**app-vnet** の構成を行います。この仮想ネットワークには **frontend** と **backend** の 2 つのサブネットが必要です。
+
+    | プロパティ | 値 |
     | :------------------- | :-------------- |
-    | Resource group       | **RG1**         |
-    | Virtual network name | `app-vnet`    |
-    | Region               | **East US**     |
-    | IPv4 address space   | **10.1.0.0/16** |
-    | Subnet name          | `frontend`    |
-    | Subnet address range | **10.1.0.0/24** |
-    | Subnet name          | `backend`     |
-    | Subnet address range | **10.1.1.0/24** |
+    | リソース グループ (Resource group) | **RG1** |
+    | 仮想ネットワーク名 (Virtual network name) | `app-vnet` |
+    | リージョン (Region) | **East US** |
+    | IPv4 アドレス空間 (IPv4 address space) | **10.1.0.0/16** |
+    | サブネット名 (Subnet name) | `frontend` |
+    | サブネットのアドレス範囲 (Subnet address range) | **10.1.0.0/24** |
+    | サブネット名 (Subnet name) | `backend` |
+    | サブネットのアドレス範囲 (Subnet address range) | **10.1.1.0/24** |
 
-    **Note**:Leave all other settings as their defaults. When finished select **"Review + create** and then **Create**.
-   
-1. Create the **Hub-vnet** virtual network configuration. This virtual network has the firewall subnet. 
+    **注**: その他の設定はすべて既定値のままにします。完了したら **確認および作成 (Review + create)** を選択し、続けて **作成 (Create)** を選択します。
 
-    | Property             | Value                    |
+    > **ヒント**: **IP アドレス (IP addresses)** タブでは、既定で `default` という名前のサブネットが作成されています。このサブネットを編集して `frontend` に名前とアドレス範囲を変更し、**+ サブネットの追加 (+ Add a subnet)** で `backend` を追加してください。リソース グループ **RG1** がない場合は、**新規作成 (Create new)** で作成します。
+
+1. 同じ手順で **hub-vnet** 仮想ネットワークを作成します。この仮想ネットワークにはファイアウォール用のサブネットを作成します。
+
+    | プロパティ | 値 |
     | :------------------- | :----------------------- |
-    | Resource group       | **RG1**                  |
-    | Name                 | `hub-vnet` |
-    | Region               | **East US**              |
-    | IPv4 address space   | **10.0.0.0/16**          |
-    | Subnet name          | **AzureFirewallSubnet**  |
-    | Subnet address range | **10.0.0.0/26**          |
+    | リソース グループ (Resource group) | **RG1** |
+    | 名前 (Name) | `hub-vnet` |
+    | リージョン (Region) | **East US** |
+    | IPv4 アドレス空間 (IPv4 address space) | **10.0.0.0/16** |
+    | サブネット名 (Subnet name) | **AzureFirewallSubnet** |
+    | サブネットのアドレス範囲 (Subnet address range) | **10.0.0.0/26** |
 
-1. Once the deployments are complete, search for and select your 'virtual networks`.
+    > **ヒント**: サブネットの追加画面で **サブネットの目的 (Subnet purpose)** に **Azure Firewall** を選択すると、名前が自動的に **AzureFirewallSubnet** になります。
 
-1. Verify your virtual networks and subnets were deployed. 
+1. デプロイが完了したら、`Virtual networks`（仮想ネットワーク）を検索して選択します。
 
-## Configure a peer relationship between the virtual networks
+1. 仮想ネットワークとサブネットがデプロイされていることを確認します。
 
-[Virtual network peering](https://learn.microsoft.com/azure/virtual-network/virtual-network-peering-overview) enables you to seamlessly connect two or more Virtual Networks in Azure. 
+## 仮想ネットワーク間のピアリングを構成する
 
-1. Search for and select the `app-vnet` virtual network.
-   
-1. In the **Settings** blade, select **Peerings**.
-   
-1. **+ Add** a peering between the two virtual networks. 
+[仮想ネットワーク ピアリング](https://learn.microsoft.com/ja-jp/azure/virtual-network/virtual-network-peering-overview)を使用すると、Azure 内の 2 つ以上の仮想ネットワークをシームレスに接続できます。
 
-    | Property                                 | Value                          |
+1. `app-vnet` 仮想ネットワークを検索して選択します。
+
+1. 左側メニューの **設定 (Settings)** から **ピアリング (Peerings)** を選択します。
+
+1. **+ 追加 (+ Add)** を選択し、2 つの仮想ネットワーク間のピアリングを追加します。
+
+    | プロパティ | 値 |
     | :--------------------------------------- | :----------------------------- |
-    | Remote peering link name              | `app-vnet-to-hub` |
-    | Virtual network    | `hub-vnet` |
-    | Local virtual network peering link name | `hub-to-app-vnet` |
+    | リモート仮想ネットワークのピアリング リンク名 (Remote peering link name) | `app-vnet-to-hub` |
+    | 仮想ネットワーク (Virtual network) | `hub-vnet` |
+    | ローカル仮想ネットワークのピアリング リンク名 (Local virtual network peering link name) | `hub-to-app-vnet` |
 
-    **Note**: Leave all other settings as their defaults. Select **"Add"** to create the virtual network peering.
+    **注**: その他の設定はすべて既定値のままにします。**追加 (Add)** を選択して仮想ネットワーク ピアリングを作成します。
 
-1. Once the deployment completes, verify the **Peering status** is **Connected**.
+1. デプロイが完了したら、**ピアリングの状態 (Peering status)** が **接続済み (Connected)** になっていることを確認します。必要に応じて **最新の情報に更新 (Refresh)** を選択してください。
 
-## Learn more with online training
+## オンライン トレーニングでさらに学ぶ
 
-+ [Introduction to Azure Virtual Networks](https://learn.microsoft.com/training/modules/introduction-to-azure-virtual-networks/). In this module, you learn how to design and implement Azure networking services. You learn about virtual networks, public and private IPs, DNS, virtual network peering, routing, and Azure Virtual NAT.
++ [Azure Virtual Network の概要](https://learn.microsoft.com/ja-jp/training/modules/introduction-to-azure-virtual-networks/)。このモジュールでは、Azure ネットワーク サービスの設計と実装方法を学習します。仮想ネットワーク、パブリック IP とプライベート IP、DNS、仮想ネットワーク ピアリング、ルーティング、Azure Virtual NAT について学びます。
 
-## Key takeaways
+## 重要なポイント
 
-Congratulations on completing the exercise. Here are the main takeaways:
+演習の完了おめでとうございます。主なポイントは次のとおりです。
 
-+ Azure virtual networks (VNets) provide a secure and isolated network environment for your cloud resources. You can create multiple virtual networks per region per subscription.
-+ When designing virtual networks make sure the VNet address space (CIDR block) doesn't overlap with your organization's other network ranges.
-+ A subnet is a range of IP addresses in the VNet. You can segment VNets into different size subnets, creating as many subnets as you require for organization and security within the subscription limit. Each subnet must have a unique address range.
-+ Certain Azure services, such as Azure Firewall, require their own subnet.
-+ Virtual network peering enables you to seamlessly connect two Azure virtual networks. The virtual networks appear as one for connectivity purposes.
++ Azure 仮想ネットワーク (VNet) は、クラウド リソースのためのセキュリティで保護された分離されたネットワーク環境を提供します。サブスクリプションごと、リージョンごとに複数の仮想ネットワークを作成できます。
++ 仮想ネットワークを設計する際は、VNet のアドレス空間 (CIDR ブロック) が組織のほかのネットワーク範囲と重複しないようにしてください。
++ サブネットは VNet 内の IP アドレスの範囲です。VNet をさまざまなサイズのサブネットに分割でき、サブスクリプションの制限内で、組織やセキュリティの要件に応じて必要な数のサブネットを作成できます。各サブネットには一意のアドレス範囲が必要です。
++ Azure Firewall など一部の Azure サービスには、専用のサブネットが必要です。
++ 仮想ネットワーク ピアリングを使用すると、2 つの Azure 仮想ネットワークをシームレスに接続できます。接続性の観点では、2 つの仮想ネットワークは 1 つのネットワークのように動作します。

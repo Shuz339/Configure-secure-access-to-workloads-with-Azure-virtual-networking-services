@@ -1,60 +1,61 @@
 ---
 demo:
-    title: 'Demonstration: Create and configure Azure Firewall'
-    module: 'Guided Project - Configure secure access to workloads with Azure virtual networking services'
+    title: 'デモ: Azure Firewall の作成と構成'
+    module: 'ガイド付きプロジェクト - Azure 仮想ネットワーク サービスを使用してワークロードへのセキュリティで保護されたアクセスを構成する'
 ---
-## Demonstration – Create and configure Azure Firewall
+## デモ – Azure Firewall の作成と構成
 
-**Note:** Azure Firewall can take a few minutes to deploy.
+**注:** Azure Firewall のデプロイには数分かかることがあります。
 
-In this demonstration, explore Azure Firewall.
-Review and create an Azure Firewall and Firewall policy.
-1.	[Supporting Slide] Before beginning the demonstration, let's review what Azure Firewall is.
-2.	Access the Azure portal.
-3.	Create an Azure Firewall.
-4.	ⓘ on the Basics tab explain the configuration options available as you fill them out. 
-5.	Accept the other default values, then select Review + create.
-6.	After deployment is completed, go to the firewall resource, and review the overview page. 
+このデモでは、Azure Firewall について確認します。
+Azure Firewall とファイアウォール ポリシーを確認して作成します。
 
+1. [補足スライド] デモを始める前に、Azure Firewall とは何かを確認します。
+2. Azure portal にアクセスします。
+3. Azure Firewall を作成します。
+4. **基本 (Basics)** タブで、入力しながら ⓘ アイコンを使って利用可能な構成オプションを説明します。
+5. その他は既定値のまま、**確認および作成 (Review + create)** を選択します。
+6. デプロイが完了したらファイアウォール リソースに移動し、概要ページを確認します。
 
-### Configure an application rule 
+### アプリケーション規則を構成する
 
-1. [Supporting Slide] Azure Firewall policy rules
+1. [補足スライド] Azure Firewall ポリシーの規則
 
-This is the application rule that allows outbound access to www.google.com.
-1.	Navigate to the firewall policy you created.
-2.	Select Application rules.
-3.	Select Add a rule collection.
-4.	For Name, enter App-Coll01.
-5.	For Priority, enter 200.
-6.	For Rule collection action, select Allow.
-7.	Under Rules, for Name, enter Allow-Google.
-8.	For Source type, select IP address.
-9.	For Source, enter 10.0.2.0/24.
-10.	For Protocol:port, enter http, https.
-11.	For Destination Type, select FQDN.
-12.	For Destination, enter www.google.com
-13.	Select Add.
+これは www.google.com への送信アクセスを許可するアプリケーション規則です。
 
-Azure Firewall includes a built-in rule collection for infrastructure FQDNs that are allowed by default. These FQDNs are specific for the platform and can't be used for other purposes. For more information, see Infrastructure FQDNs.
+1. 作成したファイアウォール ポリシーに移動します。
+2. **アプリケーション規則 (Application rules)** を選択します。
+3. **規則コレクションの追加 (Add a rule collection)** を選択します。
+4. **名前 (Name)** に「App-Coll01」と入力します。
+5. **優先度 (Priority)** に「200」と入力します。
+6. **規則コレクションのアクション (Rule collection action)** で **許可 (Allow)** を選択します。
+7. **規則 (Rules)** の **名前 (Name)** に「Allow-Google」と入力します。
+8. **ソースの種類 (Source type)** で **IP アドレス (IP address)** を選択します。
+9. **ソース (Source)** に「10.0.2.0/24」と入力します。
+10. **プロトコル:ポート (Protocol:port)** に「http, https」と入力します。
+11. **宛先の種類 (Destination Type)** で **FQDN** を選択します。
+12. **宛先 (Destination)** に「www.google.com」と入力します。
+13. **追加 (Add)** を選択します。
 
-### Configure a network rule
-This is the network rule that allows outbound access to two IP addresses at port 53 (DNS).
-1.	Select Network rules.
-2.	Select Add a rule collection.
-3.	For Name, enter Net-Coll01.
-4.	For Priority, enter 200.
-5.	For Rule collection action, select Allow.
-6.	For Rule collection group, select DefaultNetworkRuleCollectionGroup.
-7.	Under Rules, for Name, enter Allow-DNS.
-8.	For Source type, select IP Address.
-9.	For Source, enter 10.0.2.0/24.
-10.	For Protocol, select UDP.
-11.	For Destination Ports, enter 53.
-12.	For Destination type select IP address.
+Azure Firewall には、既定で許可されるインフラストラクチャ FQDN の組み込み規則コレクションが含まれています。これらの FQDN はプラットフォーム固有のものであり、ほかの目的には使用できません。詳しくは「インフラストラクチャ FQDN」を参照してください。
 
->**Note**: Students should now be able to complete LAB_04
-14.	For Destination, enter 209.244.0.3, 209.244.0.4.
-These are public DNS servers operated by CenturyLink.
-15.	Select Add.
+### ネットワーク規則を構成する
 
+これは 2 つの IP アドレスのポート 53 (DNS) への送信アクセスを許可するネットワーク規則です。
+
+1. **ネットワーク規則 (Network rules)** を選択します。
+2. **規則コレクションの追加 (Add a rule collection)** を選択します。
+3. **名前 (Name)** に「Net-Coll01」と入力します。
+4. **優先度 (Priority)** に「200」と入力します。
+5. **規則コレクションのアクション (Rule collection action)** で **許可 (Allow)** を選択します。
+6. **規則コレクション グループ (Rule collection group)** で **DefaultNetworkRuleCollectionGroup** を選択します。
+7. **規則 (Rules)** の **名前 (Name)** に「Allow-DNS」と入力します。
+8. **ソースの種類 (Source type)** で **IP アドレス (IP Address)** を選択します。
+9. **ソース (Source)** に「10.0.2.0/24」と入力します。
+10. **プロトコル (Protocol)** で **UDP** を選択します。
+11. **宛先ポート (Destination Ports)** に「53」と入力します。
+12. **宛先の種類 (Destination type)** で **IP アドレス (IP address)** を選択します。
+13. **宛先 (Destination)** に「209.244.0.3, 209.244.0.4」と入力します。これらは CenturyLink が運用するパブリック DNS サーバーです。
+14. **追加 (Add)** を選択します。
+
+>**注**: これで受講者は LAB_03 を実施できます。

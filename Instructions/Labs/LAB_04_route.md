@@ -1,8 +1,8 @@
 ---
 lab:
-  title: 'Exercise 04: Configure network routing'
-  module: Guided Project - Configure secure access to workloads with Azure virtual networking services
-  description: Create and configure routing tables. 
+  title: '演習 04: ネットワーク ルーティングの構成'
+  module: ガイド付きプロジェクト - Azure 仮想ネットワーク サービスを使用してワークロードへのセキュリティで保護されたアクセスを構成する
+  description: ルート テーブルを作成して構成します。
   duration: 20 minutes
   level: 300
   islab: true
@@ -12,102 +12,106 @@ lab:
     - Network routing
 ---
 
-# Exercise 04: Configure network routing
+# 演習 04: ネットワーク ルーティングの構成
 
-## Scenario
+> **表記について**: 画面上のボタンやメニュー名は、日本語表示の Azure portal の表記を先に、英語表示の表記を括弧内に記載しています。ポータルの更新により表記が多少異なる場合があります。
 
-To ensure the firewall policies are enforced, outbound application traffic must be routed through the firewall. You identify these requirements. 
-+ A route table is required. This route table will be associated with the frontend and backend subnets.  
-+ A route is required to filter all outbound IP traffic from the subnets to the firewall. The firewall’s private IP address will be used. 
+## シナリオ
 
-## Skilling tasks
+ファイアウォール ポリシーを確実に適用するには、アプリケーションの送信トラフィックをファイアウォール経由でルーティングする必要があります。要件は次のとおりです。
 
-+ Create and configure a route table.
-+ Link a route table to a subnet.
-  
-## Architecture diagram
++ ルート テーブルが必要です。このルート テーブルを frontend サブネットと backend サブネットに関連付けます。
++ サブネットからのすべての送信 IP トラフィックをファイアウォールに送るルートが必要です。ネクスト ホップにはファイアウォールのプライベート IP アドレスを使用します。
 
-![Diagram that shows one virtual network with a firewall and route table.](../Media/task-3.png)
+## 習得するスキル
 
-## Estimated timing: 20 minutes
++ ルート テーブルを作成して構成する
++ ルート テーブルをサブネットに関連付ける
 
-## Exercise instructions
+## アーキテクチャ図
 
-## Create a route table
+![ファイアウォールとルート テーブルを持つ仮想ネットワークを示す図。](../Media/task-3.png)
 
-Azure automatically creates a [route table](https://learn.microsoft.com/azure/virtual-network/virtual-networks-udr-overview) for each subnet within an Azure virtual network. The route table includes the default [system  routes](https://learn.microsoft.com/azure/virtual-network/virtual-networks-udr-overview#system-routes). You can create route tables and routes to override Azure's default system routes.
+## 所要時間の目安: 20 分
 
-**Record the private IP address of app-vnet-firewall**
+## 演習の手順
 
-1. In the search box at the top of the portal, enter **Firewall**. Select **Firewall** in the search results.
+**注:** この演習では、演習 03 で作成した Azure Firewall (**app-vnet-firewall**) のデプロイが完了している必要があります。
 
-1. Select **app-vnet-firewall**.
+## ルート テーブルを作成する
 
-1. Select **Overview** and record the **Private IP address**.
+Azure は、Azure 仮想ネットワーク内の各サブネットに対して[ルート テーブル](https://learn.microsoft.com/ja-jp/azure/virtual-network/virtual-networks-udr-overview)を自動的に作成します。このルート テーブルには既定の[システム ルート](https://learn.microsoft.com/ja-jp/azure/virtual-network/virtual-networks-udr-overview#system-routes)が含まれます。独自のルート テーブルとルートを作成して、Azure の既定のシステム ルートをオーバーライドできます。
 
-**Add the route table**
+**app-vnet-firewall のプライベート IP アドレスを記録する**
 
-1. In the search box, enter **Route tables**. When Route table appears in the search results, select it.
+1. ポータル上部の検索ボックスに **Firewall**（ファイアウォール）と入力し、検索結果から **ファイアウォール (Firewalls)** を選択します。
 
-1. In the Route table page, select **+ Create** and create the route table. 
+1. **app-vnet-firewall** を選択します。
 
-    | Property       | Value                        |
+1. **概要 (Overview)** を選択し、**プライベート IP アドレス (Private IP address)** を記録します（例: `10.1.63.4`）。
+
+**ルート テーブルを追加する**
+
+1. 検索ボックスに **Route tables**（ルート テーブル）と入力し、検索結果に表示されたルート テーブルを選択します。
+
+1. ルート テーブルのページで **+ 作成 (+ Create)** を選択し、ルート テーブルを作成します。
+
+    | プロパティ | 値 |
     | :------------- | :--------------------------- |
-    | Subscription   | **Select your subscription** |
-    | Resource group | **RG1**                      |
-    | Region         | **East US**                  |
-    | Name           | `app-vnet-firewall-rt`     |
+    | サブスクリプション (Subscription) | **ご自身のサブスクリプションを選択** |
+    | リソース グループ (Resource group) | **RG1** |
+    | リージョン (Region) | **East US** |
+    | 名前 (Name) | `app-vnet-firewall-rt` |
 
-1. Select **Review + create** and then select **Create**.
+1. **確認および作成 (Review + create)** を選択し、続けて **作成 (Create)** を選択します。
 
-1. Wait for the route table to deploy, then select **Go to resource**.  
+1. ルート テーブルのデプロイが完了するのを待ち、**リソースに移動 (Go to resource)** を選択します。
 
-## Associate the route table to the subnets
+## ルート テーブルをサブネットに関連付ける
 
-1. In the portal, continue working with the route table, select **app-vnet-firewall-rt**.
+1. ポータルで、引き続きルート テーブル **app-vnet-firewall-rt** を操作します。
 
-1. In the **Settings** blade, select **Subnets** and then **+ Associate**.
+1. 左側メニューの **設定 (Settings)** から **サブネット (Subnets)** を選択し、**+ 関連付け (+ Associate)** を選択します。
 
-1. Configure an association to the frontend subnet, then select **OK**.  
+1. frontend サブネットへの関連付けを構成し、**OK** を選択します。
 
-    | Property        | Value              |
+    | プロパティ | 値 |
     | :-------------- | :----------------- |
-    | Virtual network | **app-vnet (RG1)** |
-    | Subnet          | **frontend**       |
+    | 仮想ネットワーク (Virtual network) | **app-vnet (RG1)** |
+    | サブネット (Subnet) | **frontend** |
 
-1. Configure an association to the backend subnet, then select **OK**.  
+1. 同様に backend サブネットへの関連付けを構成し、**OK** を選択します。
 
-    | Property        | Value              |
+    | プロパティ | 値 |
     | :-------------- | :----------------- |
-    | Virtual network | **app-vnet (RG1)** |
-    | Subnet          | **backend**       |
+    | 仮想ネットワーク (Virtual network) | **app-vnet (RG1)** |
+    | サブネット (Subnet) | **backend** |
 
-## Create a route in the route table
+## ルート テーブルにルートを作成する
 
-1. In the portal, continue working with the route table, select **app-vnet-firewall-rt**.
+1. ポータルで、引き続きルート テーブル **app-vnet-firewall-rt** を操作します。
 
-1. In the **Settings** blade, select **Routes** and then **+ Add**.
+1. 左側メニューの **設定 (Settings)** から **ルート (Routes)** を選択し、**+ 追加 (+ Add)** を選択します。
 
-1. Configure the route, then select **Add**. 
+1. ルートを構成し、**追加 (Add)** を選択します。
 
-    | Property                            | Value                                                   |
+    | プロパティ | 値 |
     | :---------------------------------- | :------------------------------------------------------ |
-    | Route name                          | **outbound-firewall**                                   |
-    | Destination type                    | **IP addresses**                                        |
-    | Destination IP addresses/CIDR range | **0.0.0.0/0**                                           |
-    | Next hop type                       | **Virtual appliance**                                   |
-    | Next hop address                    | **private IP address of the firewall** |
+    | ルート名 (Route name) | **outbound-firewall** |
+    | 宛先の種類 (Destination type) | **IP アドレス (IP addresses)** |
+    | 宛先 IP アドレス/CIDR 範囲 (Destination IP addresses/CIDR range) | **0.0.0.0/0** |
+    | ネクスト ホップの種類 (Next hop type) | **仮想アプライアンス (Virtual appliance)** |
+    | ネクスト ホップ アドレス (Next hop address) | **記録しておいたファイアウォールのプライベート IP アドレス** |
 
+## オンライン トレーニングでさらに学ぶ
 
-## Learn more with online training
++ [ルートを使用して Azure デプロイのトラフィック フローを管理および制御する](https://learn.microsoft.com/ja-jp/training/modules/control-network-traffic-flow-with-routes/)。このモジュールでは、カスタム ルートを実装して Azure 仮想ネットワークのトラフィックを制御する方法を学びます。このモジュールには 2 つのサンドボックスがあります。
 
-+ [Manage and control traffic flow in your Azure deployment with routes](https://learn.microsoft.com/training/modules/control-network-traffic-flow-with-routes/). In this module, you learn how to control Azure virtual network traffic by implementing custom routes. This module has two sandboxes. 
+## 重要なポイント
 
-## Key takeaways
+演習の完了おめでとうございます。主なポイントは次のとおりです。
 
-Congratulations on completing the exercise. Here are the main takeaways:
-
-+ Network traffic in Azure is automatically routed across Azure subnets, virtual networks, and on-premises networks. System routes control this routing.
-+ User-defined routes override the default system routes so traffic can be routed through a network virtual appliances (NVAs). 
-+ Network virtual appliances (NVAs) control the flow of network traffic. Examples of NVAs are firewalls, load balancers, and routers.
-+ Route tables contain routing information and are associated with a subnet. 
++ Azure のネットワーク トラフィックは、Azure のサブネット、仮想ネットワーク、オンプレミス ネットワーク間で自動的にルーティングされます。このルーティングはシステム ルートによって制御されます。
++ ユーザー定義ルート (UDR) は既定のシステム ルートをオーバーライドし、トラフィックをネットワーク仮想アプライアンス (NVA) 経由でルーティングできるようにします。
++ ネットワーク仮想アプライアンス (NVA) はネットワーク トラフィックの流れを制御します。NVA の例には、ファイアウォール、ロード バランサー、ルーターがあります。
++ ルート テーブルはルーティング情報を保持し、サブネットに関連付けられます。

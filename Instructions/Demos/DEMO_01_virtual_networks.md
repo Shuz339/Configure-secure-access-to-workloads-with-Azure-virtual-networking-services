@@ -1,64 +1,58 @@
 ---
 demo:
-    title: 'Demonstration: Create and Configure Virtual Networks and peering'
-    module: 'Guided Project - Configure secure access to workloads with Azure virtual networking services'
+    title: 'デモ: 仮想ネットワークとピアリングの作成と構成'
+    module: 'ガイド付きプロジェクト - Azure 仮想ネットワーク サービスを使用してワークロードへのセキュリティで保護されたアクセスを構成する'
 ---
-## Demonstration – Create and Configure Virtual Networks and peering
+## デモ – 仮想ネットワークとピアリングの作成と構成
 
+このデモでは、仮想ネットワークを作成します。
 
-In this demonstration, you will create virtual networks.
+**注:** 設定には推奨値を使用しても、任意の値を使用してもかまいません。
 
-**Note:** You can use the suggested values for the settings, or your own custom values if you prefer.
+**注:** ライブ デモを実施できない場合は、類似のラボをクリックしながら体験できる **[仮想ネットワークの対話型ラボ シミュレーション](https://mslearn.cloudguides.com/en-us/guides/AZ-900%20Exam%20Guide%20-%20Azure%20Fundamentals%20Exercise%204?azure-portal=true)** と **[仮想ネットワーク ピアリングの対話型ラボ シミュレーション](https://mslabs.cloudguides.com/guides/AZ-104%20Exam%20Guide%20-%20Microsoft%20Azure%20Administrator%20Exercise%209?azure-portal=true)** を利用できます。対話型シミュレーションと推奨デモには若干の違いがありますが、説明する主要な概念は同じです。
 
-**Note:** An **[interactive lab simulation for virtual networks](https://mslearn.cloudguides.com/en-us/guides/AZ-900%20Exam%20Guide%20-%20Azure%20Fundamentals%20Exercise%204?azure-portal=true)** and **[Virtual network peering](https://mslabs.cloudguides.com/guides/AZ-104%20Exam%20Guide%20-%20Microsoft%20Azure%20Administrator%20Exercise%209?azure-portal=true)** is available that allows you to click through a similar lab if you are unable to do a live demonstration. You may find slight differences between the interactive simulation and the suggested demo, but the core concepts and ideas being demonstrated are the same. 
+[クイックスタート: 仮想ネットワークを作成する - Azure portal](https://learn.microsoft.com/ja-jp/azure/virtual-network/quick-create-portal)
 
+### ポータルで仮想ネットワークを作成する
 
-[Quickstart: Create a virtual network - Azure portal](https://docs.microsoft.com/azure/virtual-network/quick-create-portal)
+1. [補足スライド] デモを始める前に、仮想ネットワークとは何か、Azure Virtual Network の主要な概念を確認します。このスライドで Azure Virtual Network の機能、概念、ベスト プラクティスを紹介します。仮想ネットワークを作成しながら、アドレス空間、サブネット、リージョン、サブスクリプションの基本概念を説明できます。スライドを最後に説明し、すぐにデモに入ることもできます。
 
-### Create a virtual network in the portal
+2. Azure portal にサインインし、**仮想ネットワーク (Virtual Networks)** を検索します。
 
+3. 基本設定を説明しながら仮想ネットワークを作成します。少なくとも 1 つのサブネットを作成してください。
 
-   
-1.  [Supporting Slide] Before beginning the demonstration, let's review what virtual networks are and key concepts for Azure Virtual Networks. Use this slide to highlight the capabilities of Azure Virtual Networks. As well as Azure Virtual Network concepts and best practices. As you demonstrate creating a virtual network you can explain the basic concepts of address space, subnets, regions, and subscriptions. You could also discuss these slides at the end and get straight into the demonstration.
-   
-2.  Sign in the to the Azure portal and search for **Virtual Networks**.
-   
-3.  Create a virtual network, explaining the basic settings as you go. Ensure at least one subnet is created. 
-   
-4.  Explain the Azure portal provides an easy-to-use interface. Items marked with a red asterisk are required.
-   
-5.  [Supporting Slide] Select the Security tab. Use this slide to highlight the security services briefly, these topics will be covered in more detail later in the course. Learn more, Services that can be deployed into a virtual network. 
-   
-6.  [Supporting Slide] Select the IP Addresses tab. Use this slide to review: Plan virtual networks and subnets. Add or modify a subnet to demonstrate to students how to configure subnets. 
-7.  Click Review and ensure there are no validation errors.
-8.  Click Create and wait for the virtual network to be deployed. Point out the notification messages. 
-9.  Show how to go to the resource.
-10. Repeat the process of creating another virtual network so you can demonstrate VNet Peering.
+4. Azure portal は使いやすいインターフェイスを提供しており、赤いアスタリスクが付いた項目は必須であることを説明します。
 
-## Configure VNet Peering
+5. [補足スライド] **セキュリティ (Security)** タブを選択します。このスライドでセキュリティ サービスを簡単に紹介します（詳細はコースの後半で扱います）。詳しくは「仮想ネットワークにデプロイできるサービス」を参照してください。
 
-**Note:** For this demonstration you will need two virtual networks.
+6. [補足スライド] **IP アドレス (IP Addresses)** タブを選択します。このスライドで「仮想ネットワークとサブネットの計画」を確認します。サブネットを追加または変更して、サブネットの構成方法を受講者に示します。
+7. **確認 (Review)** を選択し、検証エラーがないことを確認します。
+8. **作成 (Create)** を選択し、仮想ネットワークがデプロイされるのを待ちます。通知メッセージを示します。
+9. リソースに移動する方法を示します。
+10. VNet ピアリングを説明できるよう、同じ手順でもう 1 つ仮想ネットワークを作成します。
 
-[Connect virtual networks with VNet peering - tutorial](https://docs.microsoft.com/azure/virtual-network/tutorial-connect-virtual-networks-portal)
+## VNet ピアリングを構成する
 
-**Configure VNet peering on the first virtual network**
+**注:** このデモには 2 つの仮想ネットワークが必要です。
 
-1. In the **Azure portal**, select the first virtual network. Review the value of peering. 
+[VNet ピアリングを使用して仮想ネットワークを接続する - チュートリアル](https://learn.microsoft.com/ja-jp/azure/virtual-network/tutorial-connect-virtual-networks-portal)
 
-1. Under **Settings**, select **Peerings** and **+ Add** a new peering.
+**1 つ目の仮想ネットワークで VNet ピアリングを構成する**
 
-1. Configure the peering the second virtual network. Use the information icons to review the different settings. 
+1. **Azure portal** で 1 つ目の仮想ネットワークを選択します。ピアリングの価値を説明します。
 
-1. When the peering is complete, review the **Peering status**. 
+1. **設定 (Settings)** で **ピアリング (Peerings)** を選択し、**+ 追加 (+ Add)** で新しいピアリングを追加します。
 
-**Confirm VNet peering on the second virtual network**
+1. 2 つ目の仮想ネットワークへのピアリングを構成します。情報アイコンを使って各設定を確認します。
 
-1. In the **Azure portal**, select the second virtual network
+1. ピアリングが完了したら、**ピアリングの状態 (Peering status)** を確認します。
 
-1. Under **Settings**, select **Peerings**.
+**2 つ目の仮想ネットワークで VNet ピアリングを確認する**
 
-1. Notice that a peering has automatically been created. Notice that the **Peering Status** is **Connected**.
+1. **Azure portal** で 2 つ目の仮想ネットワークを選択します。
 
+1. **設定 (Settings)** で **ピアリング (Peerings)** を選択します。
 
->**Note**: Students should now be able to complete LAB_01
+1. ピアリングが自動的に作成されていること、**ピアリングの状態 (Peering Status)** が **接続済み (Connected)** であることを確認します。
 
+>**注**: これで受講者は LAB_01 を実施できます。

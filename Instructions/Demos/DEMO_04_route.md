@@ -1,50 +1,46 @@
 ---
 demo:
-    title: 'Demonstration: Create and configure network routing'
-    module: 'Guided Project - Configure secure access to workloads with Azure virtual networking services'
+    title: 'デモ: ネットワーク ルーティングの作成と構成'
+    module: 'ガイド付きプロジェクト - Azure 仮想ネットワーク サービスを使用してワークロードへのセキュリティで保護されたアクセスを構成する'
 ---
-## Demonstration – Create and configure network routing
+## デモ – ネットワーク ルーティングの作成と構成
 
-In this demonstration, we will learn how to create a route table, define
-a custom route, and associate the route with a subnet. 
+このデモでは、ルート テーブルを作成し、カスタム ルートを定義して、そのルートをサブネットに関連付ける方法を学びます。
 
+**注:** このデモには、少なくとも 1 つのサブネットを持つ仮想ネットワークが必要です。
 
-**Note:** This demonstration requires a virtual network with at least one subnet.
+[ネットワーク トラフィックをルーティングする - チュートリアル - Azure portal](https://learn.microsoft.com/ja-jp/azure/virtual-network/tutorial-create-route-table-portal#create-a-route-table)
 
-[Route network traffic - tutorial - Azure portal](https://learn.microsoft.com/azure/virtual-network/tutorial-create-route-table-portal#create-a-route-table)
+### ルート テーブルを作成する
 
+1. 時間があればチュートリアルの図を確認し、ユーザー定義ルートを作成する必要がある理由を説明します。
 
-### Create a Route table 
+1. Azure portal にアクセスします。
 
-1. As you have time review the tutorial diagram. Explain why you need to create a user-defined route. 
+1. **ルート テーブル (Route tables)** を検索して選択します。**ゲートウェイのルートを伝達する (Propagate gateway routes)** を使用すべき場面を説明します。
 
-1. Access the Azure portal.
+1. あまり使われない設定を説明しながらルート テーブルを作成します。
 
-1. Search for and select **Route tables**. Discuss when **propagate gateway routes** should be used. 
+1. 新しいルート テーブルがデプロイされるのを待ちます。
 
-1. Create a routing table, explain any uncommon settings. 
+**ルートを追加する**
 
-1. Wait for the new routing table to be deployed.
+1. 作成したルート テーブルを選択し、**ルート (Routes)** を選択します。
 
-**Add a route**
+1. 新しい **ルート** を作成します。利用可能な **ネクスト ホップの種類** について説明します。
 
-1.  Select your new routing table, and then select **Routes**.
+1. ルートを作成し、リソースがデプロイされるのを待ちます。
 
-1.  Create a new **route**. Discuss the different **hop types** that are available. 
+### ルート テーブルをサブネットに関連付ける
 
-1.  Create the new route and wait for the resource to be deployed.
- 
-### Associate a Route Table to a subnet
-A route table can be associated to zero or more subnets. Route tables aren't associated to virtual networks. You must associate a route table to each subnet you want the route table associated to.
+ルート テーブルは 0 個以上のサブネットに関連付けることができます。ルート テーブルは仮想ネットワークには関連付けられません。ルート テーブルを適用したい各サブネットに、個別に関連付ける必要があります。
 
+1. ルート テーブルを関連付けるサブネットに移動します。
 
-1.  Navigate to the subnet you want to associate with the routing table.
+1. **ルート テーブル (Route table)** を選択し、作成したルート テーブルを選びます。
 
-1.  Select **Route table** and choose your new routing table. 
+1. 変更を **保存 (Save)** します。
 
-1.  **Save** your changes.
+>**注**: ルート テーブルを関連付けられるのは、ルート テーブルと同じ Azure の場所とサブスクリプションにある仮想ネットワークのサブネットのみです。
 
- 
->**Note**: You can only associate a route table to subnets in virtual networks that exist in the same Azure location and subscription as the route table.
-
->**Note**: Students should now be able to complete LAB_04
+>**注**: これで受講者は LAB_04 を実施できます。
