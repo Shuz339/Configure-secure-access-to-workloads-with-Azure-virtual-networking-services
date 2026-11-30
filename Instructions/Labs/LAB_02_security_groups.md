@@ -51,7 +51,12 @@ lab:
 
 1. 次のコマンドを使用して、この演習に必要な仮想マシンをデプロイします。
 
-    >**注**: 容量制限によりデプロイが失敗した場合は、テンプレートを編集して "location" の値を変更してください。
+    > **注（日本語版で変更）**: このテンプレートは **東日本 (Japan East)** に、VM サイズ **Standard_DS1_v2** の VM を 2 台 (VM1、VM2) 作成します。本コースの受講環境では Azure Policy により、次のとおり制限されています。
+    >
+    > - リージョン: **東日本 (Japan East)** のみ
+    > - VM サイズ: **Standard_DS1_v2**、**Standard_D2s_v3**、**Standard_D2s_v5**、**Standard_B1s**、**Standard_B2s** のみ（それ以外のサイズは `RequestDisallowedByPolicy` エラーで作成できません）
+    >
+    > 容量不足（`SkuNotAvailable` や `AllocationFailed`）でデプロイが失敗した場合は、リージョンではなく VM サイズを変えて再実行します。コマンドの末尾に `-vmSize Standard_B2s` のように、上記の許可サイズを付けてください。
 
    ```powershell
    $RGName = "RG1"
@@ -80,7 +85,7 @@ lab:
     | サブスクリプション (Subscription) | **ご自身のサブスクリプションを選択** |
     | リソース グループ (Resource group) | **RG1** |
     | 名前 (Name) | `app-frontend-asg` |
-    | リージョン (Region) | **East US** |
+    | リージョン (Region) | **東日本 (Japan East)** |
 
 1. **確認および作成 (Review + create)** を選択し、続けて **作成 (Create)** を選択します。
 
@@ -107,7 +112,7 @@ lab:
     | サブスクリプション (Subscription) | **ご自身のサブスクリプションを選択** |
     | リソース グループ (Resource group) | **RG1** |
     | 名前 (Name) | `app-vnet-nsg` |
-    | リージョン (Region) | **East US** |
+    | リージョン (Region) | **東日本 (Japan East)** |
 
 1. **確認および作成 (Review + create)** を選択し、続けて **作成 (Create)** を選択します。
 
@@ -222,7 +227,7 @@ VM2 にはパブリック IP アドレスが付いていますが、backend の 
 
 1. **リモート IP アドレス** を `10.1.0.4`（VM1）に変えてもう一度確認し、**アクセスが許可されました (Access allowed)**、規則が **AllowVnetInBound** になることを確認します。
 
-    > **ヒント**: Network Watcher は、仮想ネットワークを作成したリージョンで自動的に有効になります（リソース グループ **NetworkWatcherRG**）。一覧に見つからない場合は、Network Watcher の画面で **East US** を有効にしてください。
+    > **ヒント**: Network Watcher は、仮想ネットワークを作成したリージョンで自動的に有効になります（リソース グループ **NetworkWatcherRG**）。一覧に見つからない場合は、Network Watcher の画面で **東日本 (Japan East)** を有効にしてください。
 
 ## オンライン トレーニングでさらに学ぶ
 

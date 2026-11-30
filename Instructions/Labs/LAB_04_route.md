@@ -60,7 +60,7 @@ Azure は、Azure 仮想ネットワーク内の各サブネットに対して[�
     | :------------- | :--------------------------- |
     | サブスクリプション (Subscription) | **ご自身のサブスクリプションを選択** |
     | リソース グループ (Resource group) | **RG1** |
-    | リージョン (Region) | **East US** |
+    | リージョン (Region) | **東日本 (Japan East)** |
     | 名前 (Name) | `app-vnet-firewall-rt` |
 
 1. **確認および作成 (Review + create)** を選択し、続けて **作成 (Create)** を選択します。

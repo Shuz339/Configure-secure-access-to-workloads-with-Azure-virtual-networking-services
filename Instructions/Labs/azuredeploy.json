@@ -2,6 +2,12 @@
     "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
     "contentVersion": "1.0.0.0",
     "parameters": {
+        "vmSize": {
+            "defaultValue": "Standard_DS1_v2",
+            "type": "String",
+            "allowedValues": [ "Standard_DS1_v2", "Standard_D2s_v3", "Standard_D2s_v5", "Standard_B1s", "Standard_B2s" ],
+            "metadata": { "description": "VM size. The course environment only allows these sizes (Azure Policy)." }
+        },
         "virtualMachines_VM1_name": {
             "defaultValue": "VM1",
             "type": "String"
@@ -38,7 +44,7 @@
             "type": "Microsoft.Network/publicIPAddresses",
             "apiVersion": "2022-07-01",
             "name": "[parameters('publicIPAddresses_VM1_ip_name')]",
-            "location": "eastus",
+            "location": "japaneast",
             "sku": {
                 "name": "Standard",
                 "tier": "Regional"
@@ -55,7 +61,7 @@
             "type": "Microsoft.Network/publicIPAddresses",
             "apiVersion": "2022-07-01",
             "name": "[parameters('publicIPAddresses_VM2_ip_name')]",
-            "location": "eastus",
+            "location": "japaneast",
             "sku": {
                 "name": "Standard",
                 "tier": "Regional"
@@ -72,13 +78,13 @@
             "type": "Microsoft.Compute/virtualMachines",
             "apiVersion": "2022-08-01",
             "name": "[parameters('virtualMachines_VM1_name')]",
-            "location": "eastus",
+            "location": "japaneast",
             "dependsOn": [
                 "[resourceId('Microsoft.Network/networkInterfaces', parameters('networkInterfaces_VM1_nic_name'))]"
             ],
             "properties": {
                 "hardwareProfile": {
-                    "vmSize": "Standard_DS1_v2"
+                    "vmSize": "[parameters('vmSize')]"
                 },
                 "storageProfile": {
                     "imageReference": {
@@ -129,13 +135,13 @@
             "type": "Microsoft.Compute/virtualMachines",
             "apiVersion": "2022-08-01",
             "name": "[parameters('virtualMachines_VM2_name')]",
-            "location": "eastus",
+            "location": "japaneast",
             "dependsOn": [
                 "[resourceId('Microsoft.Network/networkInterfaces', parameters('networkInterfaces_VM2_nic_name'))]"
             ],
             "properties": {
                 "hardwareProfile": {
-                    "vmSize": "Standard_DS1_v2"
+                    "vmSize": "[parameters('vmSize')]"
                 },
                 "storageProfile": {
                     "imageReference": {
@@ -187,7 +193,7 @@
             "type": "Microsoft.Network/networkInterfaces",
             "apiVersion": "2022-07-01",
             "name": "[parameters('networkInterfaces_VM1_nic_name')]",
-            "location": "eastus",
+            "location": "japaneast",
             "dependsOn": [
                 "[resourceId('Microsoft.Network/publicIPAddresses', parameters('publicIPAddresses_VM1_ip_name'))]",
                 "[resourceId('Microsoft.Network/virtualNetworks/subnets', parameters('virtualNetworks_app_vnet_name'), 'frontend')]"
@@ -227,7 +233,7 @@
             "type": "Microsoft.Network/networkInterfaces",
             "apiVersion": "2022-07-01",
             "name": "[parameters('networkInterfaces_VM2_nic_name')]",
-            "location": "eastus",
+            "location": "japaneast",
             "dependsOn": [
                 "[resourceId('Microsoft.Network/publicIPAddresses', parameters('publicIPAddresses_VM2_ip_name'))]",
                 "[resourceId('Microsoft.Network/virtualNetworks/subnets', parameters('virtualNetworks_app_vnet_name'), 'backend')]"
@@ -295,7 +301,7 @@
             "type": "Microsoft.Network/virtualNetworks",
             "apiVersion": "2022-07-01",
             "name": "[parameters('virtualNetworks_app_vnet_name')]",
-            "location": "eastus",
+            "location": "japaneast",
             "dependsOn": [
 
             ],

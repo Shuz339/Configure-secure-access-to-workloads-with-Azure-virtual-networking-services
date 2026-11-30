@@ -72,12 +72,12 @@ lab:
     | :----------------------- | :------------------------------------------------ |
     | リソース グループ (Resource group) | **RG1** |
     | 名前 (Name) | **app-vnet-firewall** |
-    | リージョン (Region) | **East US** |
+    | リージョン (Region) | **東日本 (Japan East)** |
     | ファイアウォール SKU (Firewall SKU) | **Standard** |
     | ファイアウォール管理 (Firewall management) | **ファイアウォール ポリシーを使用してこのファイアウォールを管理する (Use a Firewall Policy to manage this firewall)** |
     | ファイアウォール ポリシー (Firewall policy) | **新規追加 (Add new)** を選択 |
     | ポリシー名 (Policy name) | **fw-policy** |
-    | リージョン (Region) | **East US** |
+    | リージョン (Region) | **東日本 (Japan East)** |
     | ポリシー レベル (Policy Tier) | **Standard** |
     | 仮想ネットワークの選択 (Choose a virtual network) | **既存のものを使用 (Use existing)** |
     | 仮想ネットワーク (Virtual network) | **app-vnet** (RG1) |

@@ -55,12 +55,14 @@ lab:
     | :------------------- | :-------------- |
     | リソース グループ (Resource group) | **RG1** |
     | 仮想ネットワーク名 (Virtual network name) | `app-vnet` |
-    | リージョン (Region) | **East US** |
+    | リージョン (Region) | **東日本 (Japan East)** |
     | IPv4 アドレス空間 (IPv4 address space) | **10.1.0.0/16** |
     | サブネット名 (Subnet name) | `frontend` |
     | サブネットのアドレス範囲 (Subnet address range) | **10.1.0.0/24** |
     | サブネット名 (Subnet name) | `backend` |
     | サブネットのアドレス範囲 (Subnet address range) | **10.1.1.0/24** |
+
+    > **日本語版で変更**: 英語版の手順ではリージョンが **East US** ですが、本コースの受講環境は Azure Policy により **東日本 (Japan East)** 以外のリージョンにリソースを作成できないため、東日本に変更しています。以降の演習もすべて東日本で作成します（他のリージョンを選ぶと `RequestDisallowedByPolicy` エラーになります）。
 
     **注**: その他の設定はすべて既定値のままにします。完了したら **確認および作成 (Review + create)** を選択し、続けて **作成 (Create)** を選択します。
 
@@ -72,7 +74,7 @@ lab:
     | :------------------- | :----------------------- |
     | リソース グループ (Resource group) | **RG1** |
     | 名前 (Name) | `hub-vnet` |
-    | リージョン (Region) | **East US** |
+    | リージョン (Region) | **東日本 (Japan East)** |
     | IPv4 アドレス空間 (IPv4 address space) | **10.0.0.0/16** |
     | サブネット名 (Subnet name) | **AzureFirewallSubnet** |
     | サブネットのアドレス範囲 (Subnet address range) | **10.0.0.0/26** |
