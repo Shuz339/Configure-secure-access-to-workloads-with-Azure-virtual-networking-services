@@ -15,10 +15,19 @@
 | # | 演習 | 所要時間 | 内容 |
 | --- | --- | --- | --- |
 | 01 | [仮想ネットワークの作成と構成](Instructions/Labs/LAB_01_virtual_networks.md) | 20 分 | VNet、サブネット、VNet ピアリング |
-| 02 | [ネットワーク セキュリティ グループの作成と構成](Instructions/Labs/LAB_02_security_groups.md) | 25 分 | VM のデプロイ、ASG、NSG、セキュリティ規則 |
-| 03 | [Azure Firewall の作成と構成](Instructions/Labs/LAB_03_firewall.md) | 25 分 | Azure Firewall、ファイアウォール ポリシー、アプリケーション規則 / ネットワーク規則 |
-| 04 | [ネットワーク ルーティングの構成](Instructions/Labs/LAB_04_route.md) | 20 分 | ルート テーブル、ユーザー定義ルート |
-| 05 | [DNS ゾーンの作成と DNS 設定の構成](Instructions/Labs/LAB_05_domain_name.md) | 20 分 | プライベート DNS ゾーン、仮想ネットワーク リンク、レコード セット |
+| 02 | [ネットワーク セキュリティ グループの作成と構成](Instructions/Labs/LAB_02_security_groups.md) | 35 分 | VM のデプロイ、ASG、NSG、セキュリティ規則 |
+| 03 | [Azure Firewall の作成と構成](Instructions/Labs/LAB_03_firewall.md) | 30 分 | Azure Firewall、ファイアウォール ポリシー、アプリケーション規則 / ネットワーク規則 |
+| 04 | [ネットワーク ルーティングの構成](Instructions/Labs/LAB_04_route.md) | 30 分 | ルート テーブル、ユーザー定義ルート |
+| 05 | [DNS ゾーンの作成と DNS 設定の構成](Instructions/Labs/LAB_05_domain_name.md) | 30 分 | プライベート DNS ゾーン、仮想ネットワーク リンク、レコード セット |
+
+### 動作確認の手順について（日本語版で追加）
+
+英語版の手順には、設定した内容を確かめる手順がありません。日本語版では、各演習の最後に **「動作確認」** の節を追加しています。所要時間はこの確認を含めた目安です。
+
+- **コマンドの実行 (Run command)**: ポータルから VM1 の中でコマンドを実行し、実際の通信結果を確かめます（SSH・パスワード不要）。
+- **Network Watcher**（IP フロー検証、次ホップ）と NIC の **有効なセキュリティ規則** / **有効なルート**: 通信が「なぜ」許可・拒否されるのか、どのルートを通るのかを確かめます。
+
+演習 03 と演習 04 では同じ確認を行います。ルート テーブルを関連付ける前と後で、結果がどう変わるかを比べてください。
 
 ### 事前に確認すること
 

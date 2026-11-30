@@ -3,7 +3,7 @@ lab:
   title: '演習 03: Azure Firewall の作成と構成'
   module: ガイド付きプロジェクト - Azure 仮想ネットワーク サービスを使用してワークロードへのセキュリティで保護されたアクセスを構成する
   description: Azure Firewall を作成して構成します。
-  duration: 25 minutes
+  duration: 30 minutes
   level: 300
   islab: true
   primarytopics:
@@ -35,7 +35,7 @@ lab:
 
 ![ファイアウォールとルート テーブルを持つ仮想ネットワークを示す図。](../Media/task-3.png)
 
-## 所要時間の目安: 25 分
+## 所要時間の目安: 30 分（動作確認を含む）
 
 ## 演習の手順
 
@@ -148,6 +148,40 @@ lab:
 1. ポータルで **Firewall policies**（ファイアウォール ポリシー）を検索して選択します。
 
 1. **fw-policy** を表示し、**プロビジョニング状態 (Provisioning state)** が **成功 (Succeeded)** になっていることを確認します。数分かかる場合があります。
+
+## 動作確認: ファイアウォールを作っただけで通信は制御されるか
+
+> **日本語版で追加した手順です**（英語版の手順にはありません）。演習 04 で同じ確認をもう一度行い、結果を比べます。
+
+ファイアウォール ポリシーでは、Azure DevOps (`dev.azure.com`) など一部の宛先だけを許可しました。では、この時点で VM1 から許可していないサイトに接続するとどうなるでしょうか。
+
+1. **app-vnet-firewall** の **概要 (Overview)** で **プライベート IP アドレス (Private IP address)** を確認します（例: `10.1.63.4`）。演習 04 でも使うので記録しておきます。
+
+1. ポータルで `VM1` を開き、**操作 (Operations)** > **コマンドの実行 (Run command)** > **RunShellScript** を選択します。
+
+1. 次のスクリプトを実行します。
+
+    ```bash
+    echo "== https://dev.azure.com (許可した宛先) =="
+    curl -sS -o /dev/null -w "HTTP %{http_code}\n" --max-time 10 https://dev.azure.com
+    echo "== https://www.bing.com (許可していない宛先) =="
+    curl -sS -o /dev/null -w "HTTP %{http_code}\n" --max-time 10 https://www.bing.com
+    ```
+
+1. **どちらも** `HTTP 200` や `HTTP 302` などの 3 桁の数字が表示され、接続できることを確認します。許可していない `www.bing.com` にも接続できてしまいます。
+
+1. ポータルで `Network Watcher` を開き、**ネットワーク診断ツール (Network diagnostic tools)** > **次ホップ (Next hop)** を選択します。次の値で **次ホップ (Next hop)** を選択します。
+
+    | プロパティ | 値 |
+    | :-- | :-- |
+    | 仮想マシン (Virtual machine) | **VM1** |
+    | ネットワーク インターフェイス (Network interface) | **VM1-nic** |
+    | 送信元 IP アドレス (Source IP address) | `10.1.0.4` |
+    | 宛先 IP アドレス (Destination IP address) | `1.1.1.1` |
+
+1. **次ホップの種類 (Next hop type)** が **インターネット (Internet)** になっていることを確認します。
+
+    > **ポイント**: ファイアウォールは「作っただけ」では通信を制御しません。VM の通信はまだファイアウォールを通らず、VM のパブリック IP から直接インターネットに出ています。通信をファイアウォールに向けるのが、次の演習 04 のルート テーブルです。
 
 ## オンライン トレーニングでさらに学ぶ
 
