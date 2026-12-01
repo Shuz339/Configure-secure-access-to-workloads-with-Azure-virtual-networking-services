@@ -79,7 +79,9 @@ lab:
 
 [アプリケーション セキュリティ グループ (ASG)](https://learn.microsoft.com/ja-jp/azure/virtual-network/application-security-groups) を使用すると、似た機能を持つサーバーをグループ化できます。たとえば、アプリケーションをホストしているすべての Web サーバーなどです。
 
-1. ポータルで `Application security groups`（アプリケーション セキュリティ グループ）を検索して選択します。
+1. ポータルで `Application security groups` を検索し、**アプリケーションのセキュリティ グループ (Application security groups)** を選択します。
+
+    > **ヒント**: 一般的な名称は「アプリケーション セキュリティ グループ」ですが、日本語表示のポータルでは「**アプリケーションのセキュリティ グループ**」と表示されます。
 
 1. **+ 作成 (+ Create)** を選択し、アプリケーション セキュリティ グループを構成します。
 
