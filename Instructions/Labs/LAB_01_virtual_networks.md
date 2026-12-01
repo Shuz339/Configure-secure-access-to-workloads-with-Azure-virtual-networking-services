@@ -149,7 +149,7 @@ lab:
 
     > **注**: app-vnet 側のピアリング一覧には **app-vnet-to-hub**、hub-vnet 側には **hub-to-app-vnet** が表示されます。「リモート仮想ネットワークのピアリング リンク名」は、相手側（リモート）の仮想ネットワークに作られるリンクの名前です。
 
-1. **app-vnet** を開き、**設定 (Settings)** > **サブネット (Subnets)** を選択して、次の表と一致していることを確認します。
+1. 作成した 2 つの仮想ネットワーク（**app-vnet** と **hub-vnet**）をそれぞれ開き、**設定 (Settings)** > **サブネット (Subnets)** を選択して、次の表と一致していることを確認します。
 
     | 仮想ネットワーク | サブネット | アドレス範囲 |
     | :-- | :-- | :-- |
@@ -158,10 +158,6 @@ lab:
     | hub-vnet (10.0.0.0/16) | AzureFirewallSubnet | 10.0.0.0/26 |
 
     > **ヒント**: アドレス範囲を間違えると、後の演習（ルートや DNS レコード）の値と合わなくなります。ここで直しておきましょう。
-
-## オンライン トレーニングでさらに学ぶ
-
-+ [Azure Virtual Network の概要](https://learn.microsoft.com/ja-jp/training/modules/introduction-to-azure-virtual-networks/)。このモジュールでは、Azure ネットワーク サービスの設計と実装方法を学習します。仮想ネットワーク、パブリック IP とプライベート IP、DNS、仮想ネットワーク ピアリング、ルーティング、Azure Virtual NAT について学びます。
 
 ## 重要なポイント
 
@@ -172,3 +168,7 @@ lab:
 + サブネットは VNet 内の IP アドレスの範囲です。VNet をさまざまなサイズのサブネットに分割でき、サブスクリプションの制限内で、組織やセキュリティの要件に応じて必要な数のサブネットを作成できます。各サブネットには一意のアドレス範囲が必要です。
 + Azure Firewall など一部の Azure サービスには、専用のサブネットが必要です。
 + 仮想ネットワーク ピアリングを使用すると、2 つの Azure 仮想ネットワークをシームレスに接続できます。接続性の観点では、2 つの仮想ネットワークは 1 つのネットワークのように動作します。
+
+## オンライン トレーニングでさらに学ぶ
+
++ [Azure Virtual Network の概要](https://learn.microsoft.com/ja-jp/training/modules/introduction-to-azure-virtual-networks/)。このモジュールでは、Azure ネットワーク サービスの設計と実装方法を学習します。仮想ネットワーク、パブリック IP とプライベート IP、DNS、仮想ネットワーク ピアリング、ルーティング、Azure Virtual NAT について学びます。

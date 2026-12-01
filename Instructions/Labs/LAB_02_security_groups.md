@@ -230,11 +230,6 @@ VM2 にはパブリック IP アドレスが付いていますが、backend の 
 
     > **ヒント**: Network Watcher は、仮想ネットワークを作成したリージョンで自動的に有効になります（リソース グループ **NetworkWatcherRG**）。一覧に見つからない場合は、Network Watcher の画面で **東日本 (Japan East)** を有効にしてください。
 
-## オンライン トレーニングでさらに学ぶ
-
-+ [Azure portal を使用してネットワーク セキュリティ グループでネットワーク トラフィックをフィルター処理する](https://learn.microsoft.com/ja-jp/training/modules/filter-network-traffic-network-security-group-using-azure-portal/)。このモジュールでは、Azure portal でネットワーク セキュリティ グループ (NSG) を使用したネットワーク トラフィックのフィルター処理に焦点を当てます。ネットワーク セキュリティを強化するための NSG の作成、構成、適用方法を学びます。
-+ [ネットワーク セキュリティ グループとサービス エンドポイントを使用して Azure リソースへのアクセスをセキュリティで保護し、分離する](https://learn.microsoft.com/ja-jp/training/modules/secure-and-isolate-with-nsg-and-service-endpoints/)。このモジュールでは、ネットワーク セキュリティ グループと、ネットワーク接続を制限する方法について学びます。
-
 ## 重要なポイント
 
 演習の完了おめでとうございます。主なポイントは次のとおりです。
@@ -244,3 +239,8 @@ VM2 にはパブリック IP アドレスが付いていますが、backend の 
 + 各仮想ネットワーク サブネットと、仮想マシンの各ネットワーク インターフェイスには、0 個または 1 個のネットワーク セキュリティ グループを関連付けることができます。
 + ネットワーク セキュリティ グループには、Azure リソースへの受信トラフィック、または Azure リソースからの送信トラフィックを許可または拒否するセキュリティ規則が含まれます。
 + 仮想マシンをアプリケーション セキュリティ グループに参加させ、そのアプリケーション セキュリティ グループをネットワーク セキュリティ グループ規則のソースまたは宛先として使用します。
+
+## オンライン トレーニングでさらに学ぶ
+
++ [Azure portal を使用してネットワーク セキュリティ グループでネットワーク トラフィックをフィルター処理する](https://learn.microsoft.com/ja-jp/training/modules/filter-network-traffic-network-security-group-using-azure-portal/)。このモジュールでは、Azure portal でネットワーク セキュリティ グループ (NSG) を使用したネットワーク トラフィックのフィルター処理に焦点を当てます。ネットワーク セキュリティを強化するための NSG の作成、構成、適用方法を学びます。
++ [ネットワーク セキュリティ グループとサービス エンドポイントを使用して Azure リソースへのアクセスをセキュリティで保護し、分離する](https://learn.microsoft.com/ja-jp/training/modules/secure-and-isolate-with-nsg-and-service-endpoints/)。このモジュールでは、ネットワーク セキュリティ グループと、ネットワーク接続を制限する方法について学びます。

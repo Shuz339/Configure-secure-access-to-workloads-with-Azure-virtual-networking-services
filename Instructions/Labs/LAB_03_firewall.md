@@ -180,11 +180,6 @@ lab:
 
     > **ポイント**: ファイアウォールは「作っただけ」では通信を制御しません。VM の通信はまだファイアウォールを通らず、VM のパブリック IP から直接インターネットに出ています。app-vnet の通信を、ピアリングを経由してハブのファイアウォールに向けるのが、次の演習 04 のルート テーブルです。
 
-## オンライン トレーニングでさらに学ぶ
-
-+ [Azure Firewall の概要](https://learn.microsoft.com/ja-jp/training/modules/introduction-azure-firewall/)。このモジュールでは、Azure Firewall の機能、規則、デプロイ オプション、管理について学びます。
-+ [Azure Firewall Manager の概要](https://learn.microsoft.com/ja-jp/training/modules/intro-to-azure-firewall-manager/)。このモジュールでは、Azure Firewall Manager がクラウドベースのセキュリティ境界に対して一元的なセキュリティ ポリシーとルート管理をどのように提供するかを学びます。
-
 ## 重要なポイント
 
 演習の完了おめでとうございます。主なポイントは次のとおりです。
@@ -193,3 +188,8 @@ lab:
 + Azure ファイアウォール ポリシーは、NAT 規則、ネットワーク規則、アプリケーション規則のコレクションを 1 つ以上含むリソースです。
 + ネットワーク規則は、IP アドレス、ポート、プロトコルに基づいてトラフィックを許可または拒否します。
 + アプリケーション規則は、完全修飾ドメイン名 (FQDN)、URL、HTTP/HTTPS プロトコルに基づいてトラフィックを許可または拒否します。
+
+## オンライン トレーニングでさらに学ぶ
+
++ [Azure Firewall の概要](https://learn.microsoft.com/ja-jp/training/modules/introduction-azure-firewall/)。このモジュールでは、Azure Firewall の機能、規則、デプロイ オプション、管理について学びます。
++ [Azure Firewall Manager の概要](https://learn.microsoft.com/ja-jp/training/modules/intro-to-azure-firewall-manager/)。このモジュールでは、Azure Firewall Manager がクラウドベースのセキュリティ境界に対して一元的なセキュリティ ポリシーとルート管理をどのように提供するかを学びます。

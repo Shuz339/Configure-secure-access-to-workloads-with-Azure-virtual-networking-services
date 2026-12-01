@@ -151,11 +151,6 @@ lab:
 
     > **注**: この変更を行うと、VM の DNS 問い合わせは `168.63.129.16` に送られるようになり、演習 03 のネットワーク規則 **AllowDns**（`1.1.1.1` 宛て）は使われなくなります。`168.63.129.16` への通信はルート テーブルの影響を受けず、ファイアウォールを通りません。
 
-## オンライン トレーニングでさらに学ぶ
-
-+ [Azure DNS の概要](https://learn.microsoft.com/ja-jp/training/modules/intro-to-azure-dns/)。このモジュールでは、Azure DNS の機能としくみ、そして組織のニーズを満たすソリューションとして Azure DNS を選択すべき場面について説明します。
-+ [Azure DNS でドメインをホストする](https://learn.microsoft.com/ja-jp/training/modules/host-domain-azure-dns/)。このモジュールでは、DNS ゾーンと DNS レコードの作成方法を学びます。
-
 ## 重要なポイント
 
 演習の完了おめでとうございます。主なポイントは次のとおりです。
@@ -164,6 +159,11 @@ lab:
 + Azure DNS のパブリック ゾーンは、インターネット上の任意のホストから名前解決されることを意図したレコードのドメイン名ゾーン データをホストします。
 + Azure プライベート DNS ゾーンを使用すると、プライベートな Azure リソース用にプライベート DNS ゾーンの名前空間を構成できます。
 + DNS ゾーンは DNS レコードの集まりです。DNS レコードはドメインに関する情報を提供します。
+
+## オンライン トレーニングでさらに学ぶ
+
++ [Azure DNS の概要](https://learn.microsoft.com/ja-jp/training/modules/intro-to-azure-dns/)。このモジュールでは、Azure DNS の機能としくみ、そして組織のニーズを満たすソリューションとして Azure DNS を選択すべき場面について説明します。
++ [Azure DNS でドメインをホストする](https://learn.microsoft.com/ja-jp/training/modules/host-domain-azure-dns/)。このモジュールでは、DNS ゾーンと DNS レコードの作成方法を学びます。
 
 ## ラボ終了後: リソースのクリーンアップ
 
