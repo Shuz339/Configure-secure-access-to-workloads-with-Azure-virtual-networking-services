@@ -193,3 +193,9 @@ lab:
 
 + [Azure Firewall の概要](https://learn.microsoft.com/ja-jp/training/modules/introduction-azure-firewall/)。このモジュールでは、Azure Firewall の機能、規則、デプロイ オプション、管理について学びます。
 + [Azure Firewall Manager の概要](https://learn.microsoft.com/ja-jp/training/modules/intro-to-azure-firewall-manager/)。このモジュールでは、Azure Firewall Manager がクラウドベースのセキュリティ境界に対して一元的なセキュリティ ポリシーとルート管理をどのように提供するかを学びます。
+
+<!-- page-nav -->
+
+---
+
+[← 前へ: 演習 02: ネットワーク セキュリティ グループの作成と構成](LAB_02_security_groups.md)　｜　[コンテンツ一覧に戻る](../../index.html)　｜　[次へ: 演習 04: ネットワーク ルーティングの構成 →](LAB_04_route.md)

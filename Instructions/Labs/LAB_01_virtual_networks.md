@@ -172,3 +172,9 @@ lab:
 ## オンライン トレーニングでさらに学ぶ
 
 + [Azure Virtual Network の概要](https://learn.microsoft.com/ja-jp/training/modules/introduction-to-azure-virtual-networks/)。このモジュールでは、Azure ネットワーク サービスの設計と実装方法を学習します。仮想ネットワーク、パブリック IP とプライベート IP、DNS、仮想ネットワーク ピアリング、ルーティング、Azure Virtual NAT について学びます。
+
+<!-- page-nav -->
+
+---
+
+[← 前へ: 導入: コースのシナリオと全体のアーキテクチャ](LAB_00_introduction.md)　｜　[コンテンツ一覧に戻る](../../index.html)　｜　[次へ: 演習 02: ネットワーク セキュリティ グループの作成と構成 →](LAB_02_security_groups.md)

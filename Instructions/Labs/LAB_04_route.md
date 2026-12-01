@@ -200,3 +200,9 @@ Azure は、Azure 仮想ネットワーク内の各サブネットに対して[�
 ## オンライン トレーニングでさらに学ぶ
 
 + [ルートを使用して Azure デプロイのトラフィック フローを管理および制御する](https://learn.microsoft.com/ja-jp/training/modules/control-network-traffic-flow-with-routes/)。このモジュールでは、カスタム ルートを実装して Azure 仮想ネットワークのトラフィックを制御する方法を学びます。このモジュールには 2 つのサンドボックスがあります。
+
+<!-- page-nav -->
+
+---
+
+[← 前へ: 演習 03: Azure Firewall の作成と構成](LAB_03_firewall.md)　｜　[コンテンツ一覧に戻る](../../index.html)　｜　[次へ: 演習 05: DNS ゾーンの作成と DNS 設定の構成 →](LAB_05_domain_name.md)

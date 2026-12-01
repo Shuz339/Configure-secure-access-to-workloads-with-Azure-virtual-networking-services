@@ -244,3 +244,9 @@ VM2 にはパブリック IP アドレスが付いていますが、backend の 
 
 + [Azure portal を使用してネットワーク セキュリティ グループでネットワーク トラフィックをフィルター処理する](https://learn.microsoft.com/ja-jp/training/modules/filter-network-traffic-network-security-group-using-azure-portal/)。このモジュールでは、Azure portal でネットワーク セキュリティ グループ (NSG) を使用したネットワーク トラフィックのフィルター処理に焦点を当てます。ネットワーク セキュリティを強化するための NSG の作成、構成、適用方法を学びます。
 + [ネットワーク セキュリティ グループとサービス エンドポイントを使用して Azure リソースへのアクセスをセキュリティで保護し、分離する](https://learn.microsoft.com/ja-jp/training/modules/secure-and-isolate-with-nsg-and-service-endpoints/)。このモジュールでは、ネットワーク セキュリティ グループと、ネットワーク接続を制限する方法について学びます。
+
+<!-- page-nav -->
+
+---
+
+[← 前へ: 演習 01: 仮想ネットワークの作成と構成](LAB_01_virtual_networks.md)　｜　[コンテンツ一覧に戻る](../../index.html)　｜　[次へ: 演習 03: Azure Firewall の作成と構成 →](LAB_03_firewall.md)
