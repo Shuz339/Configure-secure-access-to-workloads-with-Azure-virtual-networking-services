@@ -46,7 +46,7 @@ lab:
 
 > **日本語版で変更**: 日本語版では、ファイアウォールを **hub-vnet（ハブ）** に配置しています（理由は演習 03 を参照）。この演習では、app-vnet（スポーク）の通信を、**ピアリングを経由して**ハブのファイアウォールに向けます。
 
-**ピアリングの設定を確認する**
+## ピアリングの設定を確認する
 
 ハブのファイアウォールを経由した通信の応答は、ファイアウォールが「転送」して app-vnet に戻します。この転送された通信を app-vnet が受け取れるように、ピアリングで許可しておく必要があります（演習 01 で設定済みのはずです）。
 
@@ -60,7 +60,7 @@ lab:
 
 Azure は、Azure 仮想ネットワーク内の各サブネットに対して[ルート テーブル](https://learn.microsoft.com/ja-jp/azure/virtual-network/virtual-networks-udr-overview)を自動的に作成します。このルート テーブルには既定の[システム ルート](https://learn.microsoft.com/ja-jp/azure/virtual-network/virtual-networks-udr-overview#system-routes)が含まれます。独自のルート テーブルとルートを作成して、Azure の既定のシステム ルートをオーバーライドできます。
 
-**hub-firewall のプライベート IP アドレスを記録する**
+## hub-firewall のプライベート IP アドレスを記録する
 
 1. ポータル上部の検索ボックスに **Firewall**（ファイアウォール）と入力し、検索結果から **ファイアウォール (Firewalls)** を選択します。
 
@@ -68,7 +68,7 @@ Azure は、Azure 仮想ネットワーク内の各サブネットに対して[�
 
 1. **概要 (Overview)** を選択し、**プライベート IP アドレス (Private IP address)** を記録します（例: `10.0.0.4`）。hub-vnet の AzureFirewallSubnet（10.0.0.0/26）のアドレスです。
 
-**ルート テーブルを追加する**
+## ルート テーブルを追加する
 
 1. 検索ボックスに **Route tables**（ルート テーブル）と入力し、検索結果に表示されたルート テーブルを選択します。
 
