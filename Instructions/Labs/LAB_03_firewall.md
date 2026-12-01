@@ -19,7 +19,7 @@ lab:
 
 あなたの組織では、アプリケーションの仮想ネットワークに対して一元化されたネットワーク セキュリティが必要です。アプリケーションの利用が増えるにつれ、よりきめ細かなアプリケーション レベルのフィルター処理と高度な脅威保護が必要になります。また、アプリケーションは Azure DevOps パイプラインから継続的に更新される見込みです。要件は次のとおりです。
 
-+ app-vnet のセキュリティを強化するために Azure Firewall が必要です。
++ 共有サービスとして **hub-vnet**（ハブ）に Azure Firewall を配置し、app-vnet（スポーク）の通信を検査できるようにします。
 + アプリケーションへのアクセス管理に役立つ **ファイアウォール ポリシー** を構成します。
 + ファイアウォール ポリシーの **アプリケーション規則** が必要です。この規則により、アプリケーションが Azure DevOps にアクセスしてアプリケーション コードを更新できるようにします。
 + ファイアウォール ポリシーの **ネットワーク規則** が必要です。この規則により、DNS による名前解決を許可します。
@@ -35,7 +35,7 @@ lab:
 
 この演習で作成するのは、次の図のオレンジ色の部分です。
 
-![演習 03 で作成する構成。app-vnet の AzureFirewallSubnet、app-vnet-firewall、fw-policy、パブリック IP fwpip をオレンジで示す。](../Media/lab-03-architecture.png)
+![演習 03 で作成する構成。hub-vnet の AzureFirewallSubnet に配置した hub-firewall、fw-policy、パブリック IP fwpip をオレンジで示す。](../Media/lab-03-architecture.png)
 
 > **日本語版で変更**: 英語版では、コース全体の完成図にこの演習の部分を黄色で強調した図を載せています。日本語版では、前の演習までに作ったものと、この演習で作るもの（オレンジ）だけの図にしています。全体図は[導入](LAB_00_introduction.md)を参照してください。
 
@@ -43,26 +43,15 @@ lab:
 
 ## 演習の手順
 
-## 既存の仮想ネットワークに Azure Firewall 用サブネットを作成する
+> **日本語版で変更（重要）**: 英語版（公式）の手順では、app-vnet に 2 つ目の AzureFirewallSubnet（10.1.63.0/26）を作り、ファイアウォールを **app-vnet（スポーク）側** に配置しています。しかし、その場合は演習 01 で作った hub-vnet の AzureFirewallSubnet が最後まで使われず、「共有サービスをハブに集める」というハブ アンド スポークの考え方とも食い違います。そのため日本語版では、ファイアウォールを **hub-vnet（ハブ）の AzureFirewallSubnet** に配置し、名前も **hub-firewall** にしています。
+>
+> **Applied Skills の評価を受ける方へ**: 評価では、日本語版ではなく**評価の課題に書かれた指示**（配置する仮想ネットワーク、リソース名など）に従ってください。
 
-1. ポータル上部の検索ボックスに **Virtual networks**（仮想ネットワーク）と入力し、検索結果から **仮想ネットワーク (Virtual networks)** を選択します。
+**この演習の前に確認すること**
 
-1. **app-vnet** を選択します。
+1. **hub-vnet** を開き、**設定 (Settings)** > **サブネット (Subnets)** で、演習 01 で作成した **AzureFirewallSubnet**（10.0.0.0/26）があることを確認します。ファイアウォールはこのサブネットに配置します。
 
-1. **サブネット (Subnets)** を選択します。
-
-1. **+ サブネット (+ Subnet)** を選択します。
-
-1. 次の情報を入力し、**保存 (Save)**（または **追加 (Add)**）を選択します。
-
-    | プロパティ | 値 |
-    | :------------ | :---------------------- |
-    | 名前 (Name) | **AzureFirewallSubnet** |
-    | アドレス範囲 (Address range) | **10.1.63.0/26** |
-
-    > **ヒント**: **サブネットの目的 (Subnet purpose)** で **Azure Firewall** を選択すると、名前が自動的に **AzureFirewallSubnet** に設定されます。
-
-**注**: その他の設定はすべて既定値のままにします。
+    > **ポイント**: Azure Firewall は、**AzureFirewallSubnet** という名前の、/26 以上のサブネットにしか配置できません。演習 01 でハブにこのサブネットを用意したのは、このためです。
 
 ## Azure Firewall を作成する
 
@@ -75,7 +64,7 @@ lab:
     | プロパティ | 値 |
     | :----------------------- | :------------------------------------------------ |
     | リソース グループ (Resource group) | **RG1** |
-    | 名前 (Name) | **app-vnet-firewall** |
+    | 名前 (Name) | **hub-firewall** |
     | リージョン (Region) | **東日本 (Japan East)** |
     | ファイアウォール SKU (Firewall SKU) | **Standard** |
     | ファイアウォール管理 (Firewall management) | **ファイアウォール ポリシーを使用してこのファイアウォールを管理する (Use a Firewall Policy to manage this firewall)** |
@@ -84,7 +73,7 @@ lab:
     | リージョン (Region) | **東日本 (Japan East)** |
     | ポリシー レベル (Policy Tier) | **Standard** |
     | 仮想ネットワークの選択 (Choose a virtual network) | **既存のものを使用 (Use existing)** |
-    | 仮想ネットワーク (Virtual network) | **app-vnet** (RG1) |
+    | 仮想ネットワーク (Virtual network) | **hub-vnet** (RG1) |
     | パブリック IP アドレス (Public IP address) | **新規追加 (Add new)**: **fwpip** |
     | ファイアウォール管理 NIC を有効にする (Enable Firewall Management NIC) | **チェックを外す** |
 
@@ -147,7 +136,7 @@ lab:
 
 1. ポータルで **Firewall**（ファイアウォール）を検索して選択します。
 
-1. **app-vnet-firewall** を表示し、**プロビジョニング状態 (Provisioning state)** が **成功 (Succeeded)** になっていることを確認します。数分かかる場合があります。
+1. **hub-firewall** を表示し、**プロビジョニング状態 (Provisioning state)** が **成功 (Succeeded)** になっていることを確認します。数分かかる場合があります。
 
 1. ポータルで **Firewall policies**（ファイアウォール ポリシー）を検索して選択します。
 
@@ -159,7 +148,7 @@ lab:
 
 ファイアウォール ポリシーでは、Azure DevOps (`dev.azure.com`) など一部の宛先だけを許可しました。では、この時点で VM1 から許可していないサイトに接続するとどうなるでしょうか。
 
-1. **app-vnet-firewall** の **概要 (Overview)** で **プライベート IP アドレス (Private IP address)** を確認します（例: `10.1.63.4`）。演習 04 でも使うので記録しておきます。
+1. **hub-firewall** の **概要 (Overview)** で **プライベート IP アドレス (Private IP address)** を確認します（例: `10.0.0.4`）。hub-vnet の AzureFirewallSubnet（10.0.0.0/26）のアドレスになっていることも確かめましょう。演習 04 でも使うので記録しておきます。
 
 1. ポータルで `VM1` を開き、**操作 (Operations)** > **コマンドの実行 (Run command)** > **RunShellScript** を選択します。
 
@@ -185,7 +174,7 @@ lab:
 
 1. **次ホップの種類 (Next hop type)** が **インターネット (Internet)** になっていることを確認します。
 
-    > **ポイント**: ファイアウォールは「作っただけ」では通信を制御しません。VM の通信はまだファイアウォールを通らず、VM のパブリック IP から直接インターネットに出ています。通信をファイアウォールに向けるのが、次の演習 04 のルート テーブルです。
+    > **ポイント**: ファイアウォールは「作っただけ」では通信を制御しません。VM の通信はまだファイアウォールを通らず、VM のパブリック IP から直接インターネットに出ています。app-vnet の通信を、ピアリングを経由してハブのファイアウォールに向けるのが、次の演習 04 のルート テーブルです。
 
 ## オンライン トレーニングでさらに学ぶ
 

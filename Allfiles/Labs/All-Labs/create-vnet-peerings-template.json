@@ -67,7 +67,7 @@
                                 "id": "[parameters('virtualNetworks_hub_vnet_externalid')]"
                             },
                             "allowVirtualNetworkAccess": true,
-                            "allowForwardedTraffic": false,
+                            "allowForwardedTraffic": true,
                             "allowGatewayTransit": false,
                             "useRemoteGateways": false,
                             "doNotVerifyRemoteGateways": false,
@@ -135,7 +135,7 @@
                     "id": "[parameters('virtualNetworks_hub_vnet_externalid')]"
                 },
                 "allowVirtualNetworkAccess": true,
-                "allowForwardedTraffic": false,
+                "allowForwardedTraffic": true,
                 "allowGatewayTransit": false,
                 "useRemoteGateways": false,
                 "doNotVerifyRemoteGateways": false,

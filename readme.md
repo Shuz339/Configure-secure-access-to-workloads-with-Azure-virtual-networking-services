@@ -30,6 +30,12 @@
 
 演習 03 と演習 04 では同じ確認を行います。ルート テーブルを関連付ける前と後で、結果がどう変わるかを比べてください。
 
+### ファイアウォールの配置について（日本語版で変更）
+
+英語版（公式）のラボでは、Azure Firewall を app-vnet（スポーク）側に配置しており、演習 01 で作る hub-vnet のファイアウォール用サブネットが使われないままになっています。日本語版では、ハブ アンド スポークの本来の設計どおり、ファイアウォール（`hub-firewall`）を **hub-vnet（ハブ）** に配置し、app-vnet の通信をピアリング経由でハブのファイアウォールに向けます。そのため、演習 01 のピアリングで「転送されたトラフィックの受信を許可する」を有効にします。
+
+> Applied Skills の評価では、日本語版ではなく評価の課題に書かれた指示に従ってください。
+
 ### 事前に確認すること
 
 - **共同作成者 (Contributor)** 以上のロールが割り当てられた Azure サブスクリプションが必要です。
@@ -44,7 +50,7 @@
 | --- | --- |
 | 01 | `app-vnet`（frontend: 10.1.0.0/24、backend: 10.1.1.0/24）、`hub-vnet`（AzureFirewallSubnet: 10.0.0.0/26）、ピアリング `app-vnet-to-hub` / `hub-to-app-vnet` |
 | 02 | `VM1`、`VM2`（テンプレートでデプロイ）、`app-frontend-asg`、`app-vnet-nsg` |
-| 03 | `AzureFirewallSubnet`（app-vnet: 10.1.63.0/26）、`app-vnet-firewall`、`fw-policy`、`fwpip` |
+| 03 | `hub-firewall`（hub-vnet の AzureFirewallSubnet に配置）、`fw-policy`、`fwpip` |
 | 04 | `app-vnet-firewall-rt`、ルート `outbound-firewall` |
 | 05 | `private.contoso.com`、`app-vnet-link`、A レコード `backend` |
 
