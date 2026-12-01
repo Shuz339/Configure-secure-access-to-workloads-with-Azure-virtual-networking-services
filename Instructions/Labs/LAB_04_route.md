@@ -178,9 +178,9 @@ Azure は、Azure 仮想ネットワーク内の各サブネットに対して[�
 
     | テスト | 期待される結果 | 理由 |
     | :-- | :-- | :-- |
-    | nslookup | `Address:` に IP アドレスが返る（`Server:` 欄は `127.0.0.53`） | ネットワーク規則 **AllowDns** が `1.1.1.1` への UDP 53 を許可 |
+    | nslookup | `Non-authoritative answer:` の下に `Name:` と `Address:`（IP アドレス）が表示される（先頭の `Server:` / `Address:` は問い合わせ先の `127.0.0.53`） | ネットワーク規則 **AllowDns** が `1.1.1.1` への UDP 53 を許可 |
     | dev.azure.com | `HTTP 200` や `HTTP 302` などの 3 桁の数字 | アプリケーション規則 **AllowAzurePipelines** が許可 |
-    | www.bing.com | `HTTP 000` とエラー（**[stderr]** 欄に `Connection reset` や `timed out` など） | どの規則にも一致しないため、ファイアウォールが拒否 |
+    | www.bing.com | `HTTP 000` とエラー（**[stderr]** 欄に `SSL_ERROR_SYSCALL`、`Connection reset` など） | どの規則にも一致しないため、ファイアウォールが拒否 |
 
     > **ヒント**: Ubuntu では OS 内の名前解決サービス（systemd-resolved）が `127.0.0.53` で問い合わせを受け、仮想ネットワークに設定された DNS サーバー（`1.1.1.1`）に転送します。そのため `Server:` 欄に `1.1.1.1` は表示されませんが、実際の問い合わせはファイアウォール経由で `1.1.1.1` に届いています。
 
