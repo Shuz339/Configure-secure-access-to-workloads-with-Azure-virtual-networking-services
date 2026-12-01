@@ -41,7 +41,7 @@ lab:
 
 ## 演習の手順
 
-**注:** この演習では、演習 01 で作成した仮想ネットワークとサブネットが必要です。これらのリソースをデプロイする必要がある場合は、[テンプレート](https://github.com/Shuz339/Configure-secure-access-to-workloads-with-Azure-virtual-networking-services/blob/main/Allfiles/Labs/All-Labs/create-vnet-subnets-template.json)が用意されています。
+> **注**: この演習では、演習 01 で作成した仮想ネットワークとサブネットが必要です。これらのリソースをデプロイする必要がある場合は、[テンプレート](https://github.com/Shuz339/Configure-secure-access-to-workloads-with-Azure-virtual-networking-services/blob/main/Allfiles/Labs/All-Labs/create-vnet-subnets-template.json)が用意されています。
 
 ## プライベート DNS ゾーンを作成する
 
@@ -90,7 +90,7 @@ lab:
 
 1. 左側メニューの **DNS 管理 (DNS Management)** から **レコード セット (Recordsets)** を選択します。
 
-1. 各仮想マシンについて A レコードが 2 つ自動的に作成されていることを確認します（自動登録の効果です。表示されない場合は **最新の情報に更新 (Refresh)** を選択してください）。
+1. VM1 と VM2 の A レコード（`vm1`、`vm2`）が自動的に作成されていることを確認します（自動登録の効果です。表示されない場合は **最新の情報に更新 (Refresh)** を選択してください）。
 
 1. **+ 追加 (+ Add)** を選択し、レコード セットを次の値で構成します。
 
@@ -103,7 +103,7 @@ lab:
 
 1. **追加 (Add)**（または **OK**）を選択して、レコード セットを作成します。
 
-**注:** このレコード セットは、app-vnet 内にプライベート IP アドレス 10.1.1.5 を持つ仮想マシンが存在することを想定しています。
+> **注**: このレコード セットは、app-vnet 内にプライベート IP アドレス 10.1.1.5 を持つ仮想マシンが存在することを想定しています。
 
 ## 動作確認: VM からプライベート DNS ゾーンの名前を引けるか確かめる
 

@@ -111,7 +111,7 @@ lab:
 
 1. **追加 (Add)** を選択して、アプリケーション規則コレクションを作成します。
 
-**注**: **AllowAzurePipelines** 規則により、Web アプリケーションは Azure Pipelines にアクセスできます。この規則は、Web アプリケーションから Azure DevOps サービスと Azure の Web サイトへのアクセスを許可します。
+> **注**: **AllowAzurePipelines** 規則により、Web アプリケーションは Azure Pipelines にアクセスできます。この規則は、Web アプリケーションから Azure DevOps サービスと Azure の Web サイトへのアクセスを許可します。
 
 ## ネットワーク規則を追加する
 
