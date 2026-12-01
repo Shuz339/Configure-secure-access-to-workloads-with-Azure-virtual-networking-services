@@ -109,7 +109,7 @@ lab:
 
 > **日本語版で追加した手順です**（英語版の手順にはありません）。
 
-### 1. VM1 から名前解決する（コマンドの実行）
+## 動作確認 1: VM1 から名前解決する（コマンドの実行）
 
 1. ポータルで `VM1` を開き、**操作 (Operations)** > **コマンドの実行 (Run command)** > **RunShellScript** を選択します。
 
@@ -131,7 +131,7 @@ lab:
     | (A) backend.private.contoso.com | `10.1.1.5`（手動で作成したレコード） |
     | (B) vm2.private.contoso.com | `** server can't find ...: NXDOMAIN`（名前が見つからない） |
 
-### 2. (B) で名前が引けなかった理由を確かめる
+## 動作確認 2: (B) で名前が引けなかった理由を確かめる
 
 1. ポータルで **app-vnet** を開き、**設定 (Settings)** > **DNS サーバー (DNS servers)** を選択します。
 
@@ -141,7 +141,7 @@ lab:
 
     > 実務では、仮想ネットワークの DNS サーバーを **既定 (Azure 提供) (Default (Azure-provided))** にするか、独自の DNS サーバーを使う場合は Azure DNS Private Resolver などで `168.63.129.16` に転送する構成にします。Private Endpoint を使うときにも同じことが起きるため、よくあるつまずきどころです。
 
-### 3. （発展・時間があれば）DNS サーバーを Azure 提供に戻して確認する
+## 動作確認 3: （発展・時間があれば）DNS サーバーを Azure 提供に戻して確認する
 
 1. **app-vnet** の **DNS サーバー (DNS servers)** で **既定 (Azure 提供) (Default (Azure-provided))** を選択し、**保存 (Save)** を選択します。
 
