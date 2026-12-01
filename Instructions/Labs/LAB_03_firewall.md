@@ -171,7 +171,7 @@ lab:
     curl -sS -o /dev/null -w "HTTP %{http_code}\n" --max-time 10 https://www.bing.com
     ```
 
-1. **どちらも** `HTTP 200` や `HTTP 302` などの 3 桁の数字が表示され、接続できることを確認します。許可していない `www.bing.com` にも接続できてしまいます。
+1. **どちらも** `HTTP 200` や `HTTP 302` などの 3 桁の数字が表示され、接続できることを確認します。許可していない `www.bing.com` にも接続できますが、**この時点ではこれが想定どおりの結果です**。理由は次の手順（次ホップ）で確かめます。
 
 1. ポータルで `Network Watcher` を開き、**ネットワーク診断ツール (Network diagnostic tools)** > **次ホップ (Next hop)** を選択します。次の値で **次ホップ (Next hop)** を選択します。
 
