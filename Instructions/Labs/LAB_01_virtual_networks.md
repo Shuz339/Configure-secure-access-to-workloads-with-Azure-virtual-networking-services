@@ -83,7 +83,7 @@ lab:
     | サブネット名 (Subnet name) | **AzureFirewallSubnet** |
     | サブネットのアドレス範囲 (Subnet address range) | **10.0.0.0/26** |
 
-    > **ヒント**: **IP アドレス (IP addresses)** タブでは、既定で `default` という名前のサブネット（10.0.0.0/24）が作成されています。このままでは AzureFirewallSubnet（10.0.0.0/26）とアドレス範囲が重なるため、`default` サブネットを編集して AzureFirewallSubnet に変更してください。編集画面で **サブネットの目的 (Subnet purpose)** に **Azure Firewall** を選択すると、名前が自動的に **AzureFirewallSubnet** になります。アドレス範囲を **10.0.0.0/26**（サイズ **/26**）にすることも忘れずに確認します。
+    > **ヒント**: **IP アドレス (IP addresses)** タブでは、既定で `default` という名前のサブネット（10.0.0.0/24）が作成されています。このままでは AzureFirewallSubnet（10.0.0.0/26）とアドレス範囲が重なるため、`default` サブネットを編集して AzureFirewallSubnet に変更してください。編集画面で **サブネットの目的 (Subnet purpose)** に **Azure Firewall** を選択すると、名前が自動的に **AzureFirewallSubnet** になります。このときサイズは **/26** に固定されるので、**開始アドレス** が `10.0.0.0`、**サブネット アドレスの範囲** が `10.0.0.0 から 10.0.0.63` になっていることも忘れずに確認します。
 
 1. その他の設定はすべて既定値のままにします。完了したら **確認および作成 (Review + create)** を選択し、続けて **作成 (Create)** を選択します。
 
@@ -103,11 +103,16 @@ lab:
 
     | プロパティ | 値 |
     | :--------------------------------------- | :----------------------------- |
-    | リモート仮想ネットワークのピアリング リンク名 (Remote peering link name) | `app-vnet-to-hub` |
+    | リモート仮想ネットワークのピアリング リンク名 (Remote peering link name) | `hub-to-app-vnet` |
     | 仮想ネットワーク (Virtual network) | `hub-vnet` |
-    | ローカル仮想ネットワークのピアリング リンク名 (Local virtual network peering link name) | `hub-to-app-vnet` |
+    | ローカル仮想ネットワークのピアリング リンク名 (Local virtual network peering link name) | `app-vnet-to-hub` |
     | **リモート**側: 'hub-vnet' に 'app-vnet' から転送されたトラフィックの受信を許可する (Allow 'hub-vnet' to receive forwarded traffic from 'app-vnet') | **チェックを入れる** |
     | **ローカル**側: 'app-vnet' に 'hub-vnet' から転送されたトラフィックの受信を許可する (Allow 'app-vnet' to receive forwarded traffic from 'hub-vnet') | **チェックを入れる** |
+
+    > **日本語版で変更**: 英語版では、リモート側に `app-vnet-to-hub`、ローカル側に `hub-to-app-vnet` を指定しており、リンク名と実際の向きが逆になっていました。日本語版では、リンクの向きと名前が一致するように入れ替えています。
+    >
+    > + **ローカル**側のリンクは、いま操作している **app-vnet** に作られ、app-vnet → hub-vnet の接続を表します。名前は `app-vnet-to-hub` です。
+    > + **リモート**側のリンクは、相手の **hub-vnet** に作られ、hub-vnet → app-vnet の接続を表します。名前は `hub-to-app-vnet` です。
 
     **注**: その他の設定はすべて既定値のままにします。**追加 (Add)** を選択して仮想ネットワーク ピアリングを作成します。
 
@@ -121,13 +126,13 @@ lab:
 
 この演習ではまだ仮想マシンがないため、実際の通信は確認できません。ここでは**構成の確認**を行い、実際の通信は演習 02 で VM を作成したあとに確認します。
 
-1. **hub-vnet** を開き、**設定 (Settings)** > **ピアリング (Peerings)** を選択します。hub-vnet 側のピアリング（名前は **app-vnet-to-hub**）の **ピアリングの状態 (Peering status)** も **接続済み (Connected)** になっていることを確認します。
+1. **hub-vnet** を開き、**設定 (Settings)** > **ピアリング (Peerings)** を選択します。hub-vnet 側のピアリング（名前は **hub-to-app-vnet**）の **ピアリングの状態 (Peering status)** も **接続済み (Connected)** になっていることを確認します。
 
     > **ポイント**: ピアリングは**両方向**にリンクが作られて初めて通信できます。ポータルで片側から作成すると、反対側のリンクも自動で作られます。片側だけ **開始済み (Initiated)** のままの場合は、反対側のリンクがない状態です。
     >
     > **確認**: リンクを選択して、**転送されたトラフィックの受信を許可する** の設定にチェックが入っていることも確認しましょう。演習 04 で、ハブのファイアウォール経由の通信に使います。
     >
-    > **注**: 名前の付け方に注意しましょう。演習の値では、app-vnet 側のリンク名が **hub-to-app-vnet**、hub-vnet 側のリンク名が **app-vnet-to-hub** になります（「リモート仮想ネットワークのピアリング リンク名」は相手側に作られるリンクの名前です）。
+    > **注**: app-vnet 側のピアリング一覧には **app-vnet-to-hub**、hub-vnet 側には **hub-to-app-vnet** が表示されます。「リモート仮想ネットワークのピアリング リンク名」は、相手側（リモート）の仮想ネットワークに作られるリンクの名前です。
 
 1. **app-vnet** を開き、**設定 (Settings)** > **サブネット (Subnets)** を選択して、次の表と一致していることを確認します。
 

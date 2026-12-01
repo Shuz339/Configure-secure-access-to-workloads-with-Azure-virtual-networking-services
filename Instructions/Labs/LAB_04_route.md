@@ -50,7 +50,7 @@ lab:
 
 ハブのファイアウォールを経由した通信の応答は、ファイアウォールが「転送」して app-vnet に戻します。この転送された通信を app-vnet が受け取れるように、ピアリングで許可しておく必要があります（演習 01 で設定済みのはずです）。
 
-1. **app-vnet** を開き、**設定 (Settings)** > **ピアリング (Peerings)** でピアリング **hub-to-app-vnet** を選択します。
+1. **app-vnet** を開き、**設定 (Settings)** > **ピアリング (Peerings)** でピアリング **app-vnet-to-hub** を選択します。
 
 1. **'app-vnet' に 'hub-vnet' から転送されたトラフィックの受信を許可する (Allow 'app-vnet' to receive forwarded traffic from 'hub-vnet')** にチェックが入っていることを確認します。入っていなければチェックを入れて **保存 (Save)** します。
 
