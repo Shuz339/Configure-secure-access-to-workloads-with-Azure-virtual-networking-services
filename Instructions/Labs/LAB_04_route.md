@@ -52,7 +52,7 @@ lab:
 
 1. **app-vnet** を開き、**設定 (Settings)** > **ピアリング (Peerings)** でピアリング **app-vnet-to-hub** を選択します。
 
-1. **'app-vnet' に 'hub-vnet' から転送されたトラフィックの受信を許可する (Allow 'app-vnet' to receive forwarded traffic from 'hub-vnet')** にチェックが入っていることを確認します。入っていなければチェックを入れて **保存 (Save)** します。
+1. **'hub-vnet' からのトラフィック転送の受信を 'app-vnet' に許可する (Allow 'app-vnet' to receive forwarded traffic from 'hub-vnet')** にチェックが入っていることを確認します。入っていなければチェックを入れて **保存 (Save)** します。
 
     > **ポイント**: このチェックがないと、ルートは正しくてもインターネットからの応答が VM に戻らず、通信がタイムアウトします。ハブ アンド スポークでハブにファイアウォール（NVA）を置くときの、よくあるつまずきどころです。
 
