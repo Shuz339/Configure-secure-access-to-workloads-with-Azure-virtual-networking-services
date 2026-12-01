@@ -55,10 +55,6 @@ lab:
 
 1. 次のコマンドを使用して、この演習に必要な仮想マシンをデプロイします。
 
-    > **注（日本語版で変更）**: このテンプレートは **東日本 (Japan East)** に、VM サイズ **Standard_DS1_v2** の VM を 2 台 (VM1、VM2) 作成します。本コースの受講環境では Azure Policy により、次のとおり制限されています。<br>・リージョン: **東日本 (Japan East)** のみ<br>・VM サイズ: **Standard_DS1_v2**、**Standard_D2s_v3**、**Standard_D2s_v5**、**Standard_B1s**、**Standard_B2s** のみ（それ以外のサイズは `RequestDisallowedByPolicy` エラーで作成できません）
-
-    > 容量不足（`SkuNotAvailable` や `AllocationFailed`）でデプロイが失敗した場合は、リージョンではなく VM サイズを変えて再実行します。コマンドの末尾に `-vmSize Standard_B2s` のように、上記の許可サイズを付けてください。
-
    ```powershell
    $RGName = "RG1"
 
@@ -66,6 +62,10 @@ lab:
    ```
 
     > **ヒント**: Cloud Shell へのコマンドの貼り付けは、右クリックまたは **Ctrl + Shift + V**（ブラウザーによっては **Ctrl + V**）で行えます。デプロイには数分かかります。`ProvisioningState : Succeeded` と表示されれば成功です。
+
+    > **注（日本語版で変更）**: リソースの作成には **ARM テンプレート**（Azure Resource Manager テンプレート。作成するリソースとその設定を記述したファイル）を使用します。上のコマンドは、このテンプレートを読み込んでデプロイしています。このテンプレートは **東日本 (Japan East)** に、VM サイズ **Standard_DS1_v2** の VM を 2 台 (VM1、VM2) 作成します。本コースの受講環境では Azure Policy により、次のとおり制限されています。<br>・リージョン: **東日本 (Japan East)** のみ<br>・VM サイズ: **Standard_DS1_v2**、**Standard_D2s_v3**、**Standard_D2s_v5**、**Standard_B1s**、**Standard_B2s** のみ（それ以外のサイズは `RequestDisallowedByPolicy` エラーで作成できません）
+
+    > 容量不足（`SkuNotAvailable` や `AllocationFailed`）でデプロイが失敗した場合は、リージョンではなく VM サイズを変えて再実行します。コマンドの末尾に `-vmSize Standard_B2s` のように、上記の許可サイズを付けてください。
 
 1. ポータルで `virtual machines`（仮想マシン）を検索して選択します。**VM1** と **VM2** の両方が **実行中 (Running)** であることを確認します。
 
